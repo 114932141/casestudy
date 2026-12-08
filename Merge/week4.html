@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Silver Sales Company 個案深度互動解析系統（完整角色股權版）</title>
+  <title>Silver Sales Company 個案深度互動解析系統（完整全譯版）</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts Inter & JetBrains Mono -->
@@ -96,25 +96,25 @@
 
     <!-- Navigation Tabs -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-3 border-t border-slate-200 overflow-x-auto py-2.5 text-base">
-      <button onclick="switchTab('timeline')" id="btn-timeline" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
+      <button type="button" onclick="switchTab('timeline')" id="btn-timeline" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
         <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
         全景脈絡時間軸
       </button>
-      <button onclick="switchTab('ecosystem')" id="btn-ecosystem" class="tab-btn active px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
+      <button type="button" onclick="switchTab('ecosystem')" id="btn-ecosystem" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
         <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
         陣營與人物關係網絡
       </button>
-      <button onclick="switchTab('events')" id="btn-events" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
+      <button type="button" onclick="switchTab('events')" id="btn-events" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
         <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
         關鍵事件檢索表
       </button>
-      <button onclick="switchTab('insights')" id="btn-insights" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
+      <button type="button" onclick="switchTab('insights')" id="btn-insights" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
         <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-        個案核心困境與退場分析
+        估值試算與退場交易架構
       </button>
-      <button onclick="switchTab('translation')" id="btn-translation" class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
+      <button type="button" onclick="switchTab('translation')" id="btn-translation" class="tab-btn active px-5 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2.5 border border-transparent">
         <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path></svg>
-        英翻中：個案完整翻譯
+        英翻中：個案完整逐段翻譯
       </button>
     </div>
   </header>
@@ -132,11 +132,11 @@
           <p class="text-base text-slate-600 mt-1">追蹤母廠創始、合資成立專屬授權公司、嚴重品管危機到英國買方登場的完整歷程。</p>
         </div>
         <div class="flex flex-wrap gap-2" id="timeline-filters">
-          <button onclick="filterTimeline('all')" class="timeline-f-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white border border-indigo-600 transition shadow-sm">全部事件 (9)</button>
-          <button onclick="filterTimeline('important')" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 transition">🔥 僅看【重要！】事件</button>
-          <button onclick="filterTimeline('stage1')" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">1982-96 技術創始</button>
-          <button onclick="filterTimeline('stage2')" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">1996-00 擴張與危機</button>
-          <button onclick="filterTimeline('stage3')" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">2001-03 困局與生機</button>
+          <button type="button" onclick="filterTimeline('all', this)" class="timeline-f-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white border border-indigo-600 transition shadow-sm">全部事件 (9)</button>
+          <button type="button" onclick="filterTimeline('important', this)" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 transition">🔥 僅看【重要！】事件</button>
+          <button type="button" onclick="filterTimeline('stage1', this)" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">1982-96 技術創始</button>
+          <button type="button" onclick="filterTimeline('stage2', this)" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">1996-00 擴張與危機</button>
+          <button type="button" onclick="filterTimeline('stage3', this)" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">2001-03 困局與生機</button>
         </div>
       </div>
 
@@ -302,8 +302,8 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 2: 陣營與人物關係圖（完整角色、所在公司、公司持股與影響力明細） ==================== -->
-    <div id="tab-ecosystem" class="space-y-8">
+    <!-- ==================== TAB 2: 陣營與人物關係圖 ==================== -->
+    <div id="tab-ecosystem" class="hidden space-y-8">
       
       <!-- Top Control & Filter Header -->
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -315,15 +315,15 @@
           <p class="text-base text-slate-600 mt-1">明確標示每一位個案角色的<strong>所屬公司、精確持股比例、職稱權責</strong>及其對本案退場賽局的核心影響。</p>
         </div>
         <div class="flex flex-wrap gap-2 text-sm">
-          <button onclick="setRelationMode('all')" id="rel-btn-all" class="rel-filter-btn active px-4 py-2 rounded-xl font-semibold bg-indigo-600 text-white border border-indigo-600 shadow-sm transition">全景脈絡</button>
-          <button onclick="setRelationMode('equity')" id="rel-btn-equity" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">① 股權結構與控制權鏈</button>
-          <button onclick="setRelationMode('conflict')" id="rel-btn-conflict" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">② 雙重 CFO 財務控制鏈</button>
-          <button onclick="setRelationMode('transfer')" id="rel-btn-transfer" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">③ 技術研發與品管供應鏈</button>
-          <button onclick="setRelationMode('exit')" id="rel-btn-exit" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">④ 英國併購與退場賽局鏈</button>
+          <button type="button" onclick="setRelationMode('all')" id="rel-btn-all" class="rel-filter-btn active px-4 py-2 rounded-xl font-semibold bg-indigo-600 text-white border border-indigo-600 shadow-sm transition">全景脈絡</button>
+          <button type="button" onclick="setRelationMode('equity')" id="rel-btn-equity" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">① 股權結構與控制權鏈</button>
+          <button type="button" onclick="setRelationMode('conflict')" id="rel-btn-conflict" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">② 雙重 CFO 財務控制鏈</button>
+          <button type="button" onclick="setRelationMode('transfer')" id="rel-btn-transfer" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">③ 技術研發與品管供應鏈</button>
+          <button type="button" onclick="setRelationMode('exit')" id="rel-btn-exit" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">④ 英國併購與退場賽局鏈</button>
         </div>
       </div>
 
-      <!-- Visual Equity Ownership Summary Bar (100% Cap Table Breakdown of Silver Sales Company) -->
+      <!-- Visual Equity Ownership Summary Bar -->
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
@@ -332,7 +332,6 @@
           <span class="text-xs text-slate-500 font-mono">資本結構：加州 C 型企業 (California C Corporation)</span>
         </div>
         
-        <!-- Progress Bar Visualization -->
         <div class="w-full h-8 rounded-xl overflow-hidden flex font-mono text-xs font-bold text-white shadow-inner">
           <div style="width: 62%" class="bg-indigo-600 flex items-center justify-center px-2 border-r border-white/20" title="Ring Manufacturing (Frank Ring 控股): 62%">
             Ring Mfg (Frank Ring): 62%
@@ -594,11 +593,11 @@
           <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         </div>
         <div class="flex items-center gap-2 flex-wrap text-sm">
-          <button onclick="filterEventTag('all')" class="ev-tag-btn active px-4 py-2 rounded-lg font-semibold bg-indigo-600 text-white border border-indigo-600 shadow-sm transition">全部事件</button>
-          <button onclick="filterEventTag('重要')" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 transition">🔥 僅看【重要！】事件</button>
-          <button onclick="filterEventTag('公司治理')" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">公司治理與股權</button>
-          <button onclick="filterEventTag('財務危機')" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">財務與現金流</button>
-          <button onclick="filterEventTag('品管與技術')" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">品管與營運</button>
+          <button type="button" onclick="filterEventTag('all', this)" class="ev-tag-btn active px-4 py-2 rounded-lg font-semibold bg-indigo-600 text-white border border-indigo-600 shadow-sm transition">全部事件</button>
+          <button type="button" onclick="filterEventTag('重要', this)" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 transition">🔥 僅看【重要！】事件</button>
+          <button type="button" onclick="filterEventTag('公司治理', this)" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">公司治理與股權</button>
+          <button type="button" onclick="filterEventTag('財務危機', this)" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">財務與現金流</button>
+          <button type="button" onclick="filterEventTag('品管與技術', this)" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">品管與營運</button>
         </div>
       </div>
 
@@ -729,175 +728,311 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 4: 個案核心困境與退場分析 ==================== -->
+    <!-- ==================== TAB 4: 估值試算與退場交易架構 ==================== -->
     <div id="tab-insights" class="hidden space-y-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Dilemma 1 -->
-        <div class="bg-white border-2 border-indigo-200 rounded-2xl p-6 shadow-sm">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-mono text-sm font-bold border border-indigo-300">困境 01</span>
-            <h3 class="font-extrabold text-slate-900 text-lg">汗水權益（Sweat Equity）的變現牢籠</h3>
+      
+      <!-- Valuation Section -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <span>💰 Silver Sales Company 企業價值試算（三種主流方法）</span>
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">結合 2002 實際營收（$400 萬）、CFO 保守預測（$480 萬）與 Silver 樂觀預測（$600 萬），扣除 40% 移轉定價扭曲後之綜合估值。</p>
           </div>
-          <p class="text-base text-slate-700 leading-relaxed mb-4">
-            Grant Silver 作為 SSC 總裁，薪資水準雖與一般科技高階主管相當，但他投入了無可計量的個人信譽、專業人脈與心血。然而，因 Frank Ring 持有 62% 絕對控股權且拒絕任何形式的出售或股權重組，Silver 的 31% 股權缺乏流動性（Illiquid），深陷「少數股東折價（Minority Discount）」與母廠綁定之中。
-          </p>
-          <div class="text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 leading-relaxed">
-            📌 <strong>治理反思</strong>：合資設立專屬銷售公司時，少數創始股東若未在公司章程中預先載明<strong>隨賣權（Tag-along Rights）</strong>、<strong>強制買回條款（Buy-Sell Agreement）</strong>或定期退場評估機制，極易淪為大股東的「高級打工仔」。
-          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 font-bold text-sm border border-indigo-200">
+            建議成交錨點：$450 萬 ～ $500 萬美元
+          </span>
         </div>
 
-        <!-- Dilemma 2 -->
-        <div class="bg-white border-2 border-rose-200 rounded-2xl p-6 shadow-sm">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-mono text-sm font-bold border border-rose-300">困境 02</span>
-            <h3 class="font-extrabold text-slate-900 text-lg">雙重兼任財務長的致命代理衝突</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Method 1: P/S -->
+          <div class="bg-sky-50/40 border-2 border-sky-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded bg-sky-600 text-white text-xs font-bold">方法一：市銷率法 (P/S)</span>
+              <span class="font-mono text-xs text-sky-800 font-bold">0.8x ～ 1.2x</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-lg">$450 萬 ～ $580 萬美元</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              水務監測具備抗景氣循環特性，考量單一供應商依賴給予約 20% 折價後，乘數取 0.8x～1.2x：
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-xl border border-sky-100 font-mono">
+              <li>• 2002 實際 ($400萬)：$400萬 ～ $480萬</li>
+              <li>• 2003 CFO ($480萬)：$432萬 ～ $576萬</li>
+              <li>• 2003 Silver ($600萬)：$480萬 ～ $660萬</li>
+              <li class="text-sky-800 font-bold pt-1 border-t border-slate-100">➔ Silver 31% 價值：$140萬 ～ $180萬</li>
+            </ul>
           </div>
-          <p class="text-base text-slate-700 leading-relaxed mb-4">
-            Jake Demetrius 身為 Ring 母廠財務長，薪水由 Frank Ring 發放；卻同時兼任 SSC 財務長並掌控現金流與銀行關係。當 SSC 成長急需銀行信用額度時，Demetrius 卻拒絕申請；其提供的現金流模型更屢現重大錯誤，刻意隱瞞經營實況。
-          </p>
-          <div class="text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 leading-relaxed">
-            📌 <strong>代理理論（Agency Problem）</strong>：兼任 CFO 的忠誠義務完全偏向出資 62% 的母廠大股東，甚至可能透過內部移轉定價與資金調撥，將利潤「合法抽逃」至母廠，剝削附屬公司的少數股東利益。
-          </div>
-        </div>
 
-        <!-- Dilemma 3 -->
-        <div class="bg-white border-2 border-amber-200 rounded-2xl p-6 shadow-sm">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-mono text-sm font-bold border border-amber-300">困境 03</span>
-            <h3 class="font-extrabold text-slate-900 text-lg">移轉定價抽取與成長性破產陷阱</h3>
+          <!-- Method 2: P/E -->
+          <div class="bg-indigo-50/40 border-2 border-indigo-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded bg-indigo-600 text-white text-xs font-bold">方法二：本益比法 (P/E)</span>
+              <span class="font-mono text-xs text-indigo-800 font-bold">12x ～ 15x</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-lg">$220 萬 ～ $450 萬美元</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              按綜合有效稅率 35% 計算稅後淨利（揭示母廠透過 40% 毛利移轉定價抽取利潤之影響）：
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-xl border border-indigo-100 font-mono">
+              <li>• 2002 實際 (稅後 $14.95萬)：$179萬 ～ $224萬</li>
+              <li>• 2003 CFO (稅後 $8.58萬)：$103萬 ～ $129萬</li>
+              <li>• 2003 正常化 (稅後 $30萬)：$360萬 ～ $450萬</li>
+              <li class="text-indigo-800 font-bold pt-1 border-t border-slate-100">➔ 正常化折衷估值：約 $330 萬美元</li>
+            </ul>
           </div>
-          <p class="text-base text-slate-700 leading-relaxed mb-4">
-            Ring 以成本加成 <strong>40% 毛利</strong>的移轉定價售予 SSC，出貨即鎖定利潤；而 SSC 卻要承擔 3 個月至 1 年的漫長驗收收款期與 2000 年高達 25% 的漏水維修損失（每次高達 10,000 美元）。SSC「賣得越多、營運資金墊付越深」，形成典型的「成長性現金斷流（Overtrading）」。
-          </p>
-          <div class="text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 leading-relaxed">
-            📌 <strong>財務啟示</strong>：高成長製造/工程專利銷售企業若無匹配的供應鏈信用期與短期週轉額度，營業額快速上升反而會引致毀滅性破產。
-          </div>
-        </div>
 
-        <!-- Dilemma 4 -->
-        <div class="bg-white border-2 border-emerald-200 rounded-2xl p-6 shadow-sm">
-          <div class="flex items-center gap-3 mb-4">
-            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-mono text-sm font-bold border border-emerald-300">困境 04</span>
-            <h3 class="font-extrabold text-slate-900 text-lg">無形資產依賴：永久授權與母廠專利脫鉤</h3>
-          </div>
-          <p class="text-base text-slate-700 leading-relaxed mb-4">
-            英國買方若只買下 Grant Silver 的 31% 股權，仍將受制於 Frank Ring 的 62% 控股；若想全面併購 SSC，又必須仰賴 Ring 擁有全部智財與製造技術。合約中「永久專屬銷售權」在股權發生惡意變更時是否會引發終止條款，成為交易最大懸念。
-          </p>
-          <div class="text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200 leading-relaxed">
-            📌 <strong>併購架構設計</strong>：英國買方不能單純收購股權，必須設計「管理層收購（MBO）搭配長期獨家供貨協議」或「母子三方換股聯合體」，確保技術供貨不斷供。
-          </div>
-        </div>
-      </div>
-
-      <!-- FAQ Section -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h3 class="font-extrabold text-slate-900 text-lg flex items-center gap-2">
-          <span>🎓</span> 史丹佛與 Ivey 個案教學思考題深入剖析
-        </h3>
-        
-        <div class="border border-slate-200 rounded-xl p-4">
-          <button onclick="toggleFaq('faq1')" class="w-full text-left flex justify-between items-center font-bold text-slate-800 text-base">
-            <span>Q1. Silver Sales Company 到底價值多少？（如何評價這家公司？）</span>
-            <span id="faq1-icon" class="text-indigo-600 text-xl">+</span>
-          </button>
-          <div id="faq1" class="hidden mt-3 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3 space-y-2">
-            <p><strong>帳面價值法（Book Value）：</strong>截至 2001 年底，SSC 股東權益赤字為 -17 萬美元，帳面資產為 146.4 萬美元，淨值為負，傳統資產法無法反映價值。</p>
-            <p><strong>倍數法（Multiples Method）：</strong>2002 年 SSC 營收為 400 萬美元，2003 年預測營收 480 萬～600 萬美元，預估稅前獲利約 13 萬～30 萬美元。若依水務高科技儀器產業市銷率（P/S）1.0x～1.5x 計算，SSC 整體價值約在 <strong>400 萬至 600 萬美元</strong>；若依本益比（P/E）15x～20x，價值約在 <strong>300 萬至 450 萬美元</strong>。</p>
-            <p><strong>核心折價因素：</strong>若技術授權非絕對專屬，或母廠可隨意調高轉移價格（40% 毛利），SSC 實質上只是一家經銷商，需承受 30%～50% 的「關鍵供應商依賴折價」。</p>
-          </div>
-        </div>
-
-        <div class="border border-slate-200 rounded-xl p-4">
-          <button onclick="toggleFaq('faq2')" class="w-full text-left flex justify-between items-center font-bold text-slate-800 text-base">
-            <span>Q2. Grant Silver 的 31% 股權能賣給英國買方嗎？有何結構性障礙？</span>
-            <span id="faq2-icon" class="text-indigo-600 text-xl">+</span>
-          </button>
-          <div id="faq2" class="hidden mt-3 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3 space-y-2">
-            <p>英國買方（Mandelson & Barrier）絕不會花數百萬美元只購買 31% 的少數無表決控制權股權，因為 Frank Ring 擁有 62%，隨時可以在董事會否決任何營運提案，甚至撤換管理階層。</p>
-            <p><strong>結構性死結：</strong>Silver 的價值在於其個人的水務工程專業與土木承包商人脈；一旦 Silver 套現離去，SSC 的服務收入與政府關係將面臨腰斬風險。英國買方必須同時綁定 Silver 留任（Earn-out 與激勵合約），並設法讓 Frank Ring 同意出讓控制權。</p>
-          </div>
-        </div>
-
-        <div class="border border-slate-200 rounded-xl p-4">
-          <button onclick="toggleFaq('faq3')" class="w-full text-left flex justify-between items-center font-bold text-slate-800 text-base">
-            <span>Q3. 如何設計一個 Frank Ring 願意接受的交易結構？</span>
-            <span id="faq3-icon" class="text-indigo-600 text-xl">+</span>
-          </button>
-          <div id="faq3" class="hidden mt-3 text-slate-600 text-sm leading-relaxed border-t border-slate-100 pt-3 space-y-2">
-            <p><strong>洞悉 Frank Ring 的心理：</strong>Ring 是典型工程師性格，注重個人掌控力、技術聲譽與家族企業傳承（妻兒皆在母廠），對複雜資本操作不信任但對技術出海口有強烈需求。</p>
-            <p><strong>建議雙贏方案（二階段換股與專屬長期供貨）：</strong></p>
-            <ul class="list-disc list-inside pl-2 space-y-1">
-              <li>英國買方全面出資收購 SSC 100% 股權，給予 Ring 大筆現金回報（讓其母廠充實研發資本）。</li>
-              <li>簽訂長達 10～15 年的<strong>全球獨家製造供貨合約</strong>，承諾維持 Ring 母廠 40% 的代工毛利率，保障其家族企業生計。</li>
-              <li>給予 Silver 部分現金套現（例如先收回 50% 汗水權益），剩餘部分轉換為英國新控股公司股權，並綁定 3～5 年執行長任期（Earn-out 績效機制）。</li>
+          <!-- Method 3: DCF -->
+          <div class="bg-rose-50/40 border-2 border-rose-200 rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded bg-rose-600 text-white text-xs font-bold">方法三：現金流折現 (DCF)</span>
+              <span class="font-mono text-xs text-rose-800 font-bold">WACC 18% / g 3%</span>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-lg">$40 萬 ～ $320 萬美元</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              反映高應收帳款（佔營收 30.8%）每年吞噬 $25～$35 萬營運資金，扣除淨負債 $98.9 萬後：
+            </p>
+            <ul class="text-xs text-slate-700 space-y-1.5 bg-white p-3 rounded-xl border border-rose-100 font-mono">
+              <li>• CFO 保守預測 EV：$138.9萬 (股權 $40萬)</li>
+              <li>• Silver 正常成長 EV：$380萬 ～ $420萬</li>
+              <li>• 扣除淨負債 ($98.9萬)：股權 $280萬 ～ $320萬</li>
+              <li class="text-rose-800 font-bold pt-1 border-t border-slate-100">➔ 證實急需外部資金解決現金斷流</li>
             </ul>
           </div>
         </div>
       </div>
+
+      <!-- Deal Structure Section for Frank Ring -->
+      <div class="bg-white p-6 rounded-2xl border-2 border-amber-300 shadow-sm space-y-5">
+        <div class="border-b border-amber-200 pb-4">
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span>🤝 讓 Frank Ring 點頭的雙贏併購交易架構（總估值 $480 萬美元）</span>
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">洞察 Frank Ring 的「家族企業傳承（妻兒在母廠）」、「工程師控制欲」與「賺取 40% 代工毛利勝過子公司股利」之核心心理，設計四步成交方案：</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-amber-50/50 p-5 rounded-xl border border-amber-200 space-y-2">
+            <h4 class="font-bold text-amber-950 text-base">① 英國買方設立 NewCo 全資收購股權（$480 萬）</h4>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+              <li><strong>Frank Ring (62% = $298 萬)：</strong>支付 <strong>$250 萬全現金 ＋ $48 萬三年期本票</strong>。讓 Ring 母廠直接獲得鉅額研發資金，無需再為子公司資金缺口操心。</li>
+              <li><strong>Grant Silver (31% = $149 萬)：</strong><strong>50% 現金套現（$75 萬）＋ 50% 滾入新公司股權（$74 萬，佔約 18%）</strong>並留任 CEO，兼顧變現與綁定經營。</li>
+              <li><strong>Mark Miller 與前員工 (7% = $33.6 萬)：</strong>現金買斷前員工 3.5%（$16.8 萬）；邀請技術核心 Mark Miller 全數轉股留任 CTO。</li>
+            </ul>
+          </div>
+
+          <div class="bg-indigo-50/50 p-5 rounded-xl border border-indigo-200 space-y-2">
+            <h4 class="font-bold text-indigo-950 text-base">② 簽訂《10 年期全球獨家製造供貨總協議》</h4>
+            <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
+              <li><strong>鎖定母廠代工金雞母：</strong>承諾未來 10 年全球人造渠道流量計 100% 由 Ring 母廠獨家生產，維持<strong>成本加成 40% 毛利</strong>（超額銷量階梯調降至 35%），保障 Ring 家族生計。</li>
+              <li><strong>明確品質保固條款（SLA）：</strong>約定若再發生類似 2000 年 25% 滲漏故障，由母廠負擔維修零件與直接人工成本。</li>
+              <li><strong>榮譽技術席位與 $100 萬注資：</strong>聘任 Frank Ring 為首席技術顧問（享顧問年薪）；英國投資人交割當日注資 <strong>$100 萬美元營運資金</strong>，徹底解除 4 月現金危機並更換獨立 CFO。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Four Core Dilemmas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-mono text-xs font-bold">治理反思 01</span>
+          <h3 class="font-bold text-slate-900 text-base mt-2 mb-1">汗水權益（Sweat Equity）的變現牢籠</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">少數創始股東若未在公司章程中預先載明隨賣權（Tag-along）或強制買回條款，極易因大股東拒絕釋股而淪為「高薪打工仔」。</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-mono text-xs font-bold">治理反思 02</span>
+          <h3 class="font-bold text-slate-900 text-base mt-2 mb-1">雙重兼任財務長與成長性破產陷阱</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">兼任 CFO 單向效忠母廠並拒絕申請銀行信貸，使 SSC 在 3 個月至 1 年的長收款週期下陷入「營收越成長、現金越枯竭」的危機。</p>
+        </div>
+      </div>
     </div>
 
-    <!-- ==================== TAB 5: 英翻中：個案完整翻譯 ==================== -->
-    <div id="tab-translation" class="hidden space-y-8">
+    <!-- ==================== TAB 5: 英翻中：個案完整逐段翻譯（100% 完整未刪減版） ==================== -->
+    <div id="tab-translation" class="space-y-8">
       <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-xl font-bold text-slate-900 flex items-center gap-3">
-            <span>📖 英翻中：SILVER SALES COMPANY 個案全文完整翻譯</span>
-            <span class="text-sm px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">Ivey 9B09M095 繁體中文全譯本</span>
+            <span>📖 英翻中：SILVER SALES COMPANY 個案全文 100% 完整逐段翻譯</span>
+            <span class="text-sm px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">Ivey 9B09M095 全文無刪減全譯本</span>
           </h2>
-          <p class="text-base text-slate-600 mt-1">包含原案 8 頁全文、產品技術細節、服務結構、財務爭議與 Exhibit 1、Exhibit 2 完整財務報表。</p>
+          <p class="text-base text-slate-600 mt-1">完整收錄原案第 1 頁至第 8 頁所有段落、產業背景（灌溉原水、廢水基建、流量計長週期）、產品規格、工程服務細節、財務爭議及附表 1、附表 2 完整數據。</p>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 font-mono">原著：Gary Whitney & Stephen Standifird (Ivey Publishing)</span>
+          <span class="text-xs px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 font-mono">原著：Gary Whitney & Stephen Standifird (Ivey Publishing, 2010)</span>
         </div>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm space-y-8 text-base text-slate-700 leading-relaxed">
+
+        <!-- Title & Intro -->
         <section class="space-y-4">
-          <h3 class="text-xl font-extrabold text-slate-900 border-b border-slate-200 pb-2">前言與個人退場困境</h3>
+          <div class="border-b-2 border-slate-200 pb-3">
+            <span class="text-xs font-mono text-indigo-700 font-bold uppercase tracking-wider">西安大略大學理查·艾維商學院 (Richard Ivey School of Business) · 個案編號 9B09M095</span>
+            <h3 class="text-2xl font-extrabold text-slate-900 mt-1">SILVER SALES COMPANY（席爾弗銷售公司）</h3>
+            <p class="text-xs text-slate-500 mt-1">作者：Gary Whitney 與 Stephen Standifird（本個案僅供課堂討論之用，旨在提供管理情境素材，無意說明管理處理之有效或無效。為保護商業機密，作者已對部分姓名與識別資訊進行掩飾處理。）</p>
+          </div>
+
           <p>
-            Silver Sales Company（席爾弗銷售公司）總裁格蘭特·席爾弗（Grant Silver）回想著最近來自英國的安德魯·曼德森（Andrew Mandelson）和馬克·巴里爾（Mark Barrier）的拜訪，心想：「這是我困境的解答嗎？」他回憶起兩年前坐在墨西哥度假勝地的泳池旁捫心自問：「我如何才能從這家公司拿回我所投入的價值？我白手起家創立這項事業的辛勤汗水，究竟是否有變現的一天？我需要一個合情合理的個人退場策略（Personal Exit Strategy）。」
+            Silver Sales Company（席爾弗銷售公司）總裁格蘭特·席爾弗（Grant Silver）回想著最近來自英國的安德魯·曼德森（Andrew Mandelson）與馬克·巴里爾（Mark Barrier）的到訪，心中不禁思索：「這會是我困境的解答嗎？」他回憶起兩年前坐在墨西哥度假勝地泳池畔捫心自問的情景：「我究竟要如何才能從這家公司拿回我所投入的價值？我白手起家創立並建立這項事業的辛勤汗水，究竟有沒有變現的一天？我需要一個合情合理的個人退場策略（Personal Exit Strategy）。」
           </p>
           <p>
-            Silver Sales Company 專門銷售用於量測原水與廢水流量的流量計。公司銷售的流量計全部由 Ring Manufacturing（環形製造公司）獨家供應，而 Ring Manufacturing 擁有這些流量計的智慧財產權與製造生產工藝。Silver Sales Company 擁有永久專屬授權（exclusive license in perpetuity），可在所有「人造渠道（fabricated channels）」領域銷售 Ring Manufacturing 的所有技術與產品。
+            Silver Sales Company 專門銷售用於量測原水（raw water）與廢水（wastewater）流量的流量計（meters）。公司銷售的所有流量計均由 Ring Manufacturing（環形製造公司）獨家供應，而 Ring Manufacturing 擁有這些流量計的智慧財產權與製造生產工藝。
           </p>
           <p>
-            席爾弗身為總裁，其薪資雖然與其他科技公司高階主管相當，但他投入了大量的個人心力與汗水權益（Sweat Equity），將 Silver Sales Company 從無到有打造成業界的強勁競爭者。席爾弗最擔憂的是，他可能永遠無法享受到自己股權所帶來的增值成果，因為 Ring Manufacturing 的總裁法蘭克·林恩（Frank Ring）掌握了 Silver Sales Company 的絕對控股權。林恩似乎極不願意以任何可能讓席爾弗透過出售、合併或其他所有權變更獲利的方式放棄或出讓控制權。
+            Silver Sales Company 擁有一項永久專屬授權（exclusive license in perpetuity），得以在所有「人造渠道（fabricated channels）」領域銷售 Ring Manufacturing 的全部技術與產品。
+          </p>
+          <p>
+            席爾弗身為總裁，其薪資水準雖與其他科技公司的高階主管相當，但他投入了大量的個人心血與「汗水權益（sweat equity）」，才將 Silver Sales Company 從無到有打造成業界的強勁競爭者。Silver Sales Company 的成功，很大程度上歸功於席爾弗在水資源量測行業的深厚背景與豐沛人脈。席爾弗最深切的擔憂是，他可能永遠無法收穫自己股權所創造的價值，因為 Ring Manufacturing 的總裁法蘭克·林恩（Frank Ring）掌握了 Silver Sales Company 的絕對控股權。林恩似乎極不願意以任何可能讓席爾弗透過出售、合併或其他所有權變更獲利的方式放棄或出讓控制權。
           </p>
         </section>
 
+        <!-- RING MANUFACTURING -->
         <section class="space-y-4">
           <h3 class="text-xl font-extrabold text-slate-900 border-b border-slate-200 pb-2">RING MANUFACTURING（環形製造公司）</h3>
           <p>
-            林恩是 Ring Manufacturing 的總裁兼創辦人之一，持有該公司的大多數股份。而 Ring Manufacturing 則持有 Silver Sales Company 62% 的股權。林恩是一位工程師，對公司的技術卓越性深感自豪。林恩的妻子和兩個兒子均為公司員工。
+            林恩是 Ring Manufacturing 的總裁兼創辦人之一，持有該公司的大多數股份；而 Ring Manufacturing 則持有 Silver Sales Company 62% 的股權。林恩是一位工程師，對公司的技術卓越性（technical virtuosity）深感自豪。林恩的妻子和兩個兒子均為該公司員工。
           </p>
           <p>
-            Ring Manufacturing 2002 年的營收約為 2,500 萬美元，聘雇了 135 名員工，座落於 30,000 平方英尺、通過 ISO-9001 認證的現代化廠房。林恩與肯·鄧拉普（Ken Dunlap）於 1982 年基於研發的第一台聲學剖面儀在家中起家，在獲得 NASA 與埃克森美孚（Exxon）的初期資助後完成商業化。
+            Ring Manufacturing 在 2002 年的營收約為 2,500 萬美元。公司聘雇了 135 名科學家、工程師、技術人員以及銷售與支援人員。公司座落於一座佔地 30,000 平方英尺、通過 ISO-9001 認證的現代化廠房中，內部配備最先進的工程設計室、實驗室、製造車間與測試區域。林恩認為 Ring Manufacturing 在 2003 年的業務前景非常樂觀。
+          </p>
+          <p>
+            Ring Manufacturing 開發了聲學多普勒剖面技術（acoustic profiling technology），並將其應用於固定式儀器上，用於量測河流、溪流、河口、明渠（open channels）以及港口與海灣的水流。該公司的其他儀器則安裝在航行中的船隻上，用以量測船速、縱搖（pitch）與橫搖（roll）。此外，公司還擁有一套量測近表層水流的聲學監測系統。2003 年，Ring Manufacturing 的官方網站上共展示了 13 種主要產品。
+          </p>
+          <p>
+            Ring Manufacturing 與 Silver Sales Company 的營運設施位於同一個小型商業園區內，兩者相距僅約兩個街區。
           </p>
         </section>
 
+        <!-- SILVER SALES COMPANY -->
         <section class="space-y-4">
           <h3 class="text-xl font-extrabold text-slate-900 border-b border-slate-200 pb-2">SILVER SALES COMPANY（席爾弗銷售公司）</h3>
+
+          <h4 class="font-bold text-slate-800 text-lg">Silver Sales Company 的創立</h4>
           <p>
-            Silver Sales Company 於 1996 年依照加州法律成立為 C 型公司。馬克·米勒（Mark Miller）在 Ring 任職期間認為，量測自然水域的技術亦可用於人造渠道與管道。至 2003 年，公司發展至 30 多名員工，2002 年營收約 400 萬美元，席爾弗預測 2003 年可達 600 萬美元。
+            Silver Sales Company 於 1996 年依照加州法律設立為 C 型企業（California C corporation），旨在將 Ring Manufacturing 開發的聲學剖面技術商業化。Ring Manufacturing 開發了全球第一款能夠捕捉海洋、河流與湖泊中水流速度與方向完整剖面的海洋儀器。馬克·米勒（Mark Miller）在 Ring Manufacturing 任職期間認為，用於量測天然開放水域水流的相同技術，同樣可以用於量測人造渠道與管道中的流量。Silver Sales Company 正是為了開拓這一市場商機而創建。
           </p>
           <p>
-            在 2000 年期間，Ring 製造的流量計有近 25% 出現滲漏或電子電路失效，使 SSC 每次維修增加高達 10,000 美元支出。Ring 銷售給 SSC 的移轉價格是製造成本加上 40% 毛利率。
+            Silver Sales Company 發展出兩條業務主線：<strong>流量計產品銷售（flow meter sales）</strong>與<strong>管網狀況評估服務（condition assessment services）</strong>。儘管最終用戶可能都是市政水務系統，但這兩條業務在某種程度上是相互區隔且獨立運作的；兩者的採購決策者不同、銷售週期不同，Silver Sales Company 的內部營運方式也截然不同。Silver Sales Company 的流量計產品通常由土木工程師在設計由市、郡及其他水務機構建造維護的新建或既有自來水與下水道系統時指定採用。第二條業務線則是席爾弗身為土木工程師經驗的延伸。Silver Sales Company 為自來水和廢水處理機構提供專案服務，例如臨時流量監測專案（使用 Silver Sales Company 流量計）、現場管線檢測，以及狀況評估以確定給排水系統的腐蝕、滲漏、結構損壞等情況。
           </p>
           <p>
-            Ring 財務長傑克·德米特里厄斯（Jake Demetrius）同時兼任 SSC 財務長，薪水由 Ring 發放，其助理由 SSC 聘用記帳。席爾弗發現其現金流試算表存在多處重大錯誤，且德米特里厄斯拒絕提前申請銀行信用貸款額度，導致 2003 年 4 月預估出現 100,000 美元現金缺口。
+            至 2003 年，Silver Sales Company 已成長至擁有 30 多名員工。公司在洛杉磯、檀香山、達拉斯、塔爾薩（Tulsa）、羅德島和肯塔基州設有辦事處，並在加拿大、英國、法國、日本和韓國擁有製造商銷售代表（manufacturer's representatives）。席爾弗認為需要迅速增設更多銷售辦事處，以把握土木工程師和水務機構對其高精度流量計日益增長的肯定與採用意願。Silver Sales Company 2002 年的營收約為 400 萬美元。總裁席爾弗預測 2003 年營收將達到 600 萬美元（參見附表 1 與附表 2）。
+          </p>
+          <p>
+            公司的服務與產品均具有高度抗景氣循環特性（recession resistant），因為無論總體經濟景氣如何波動，廢水的排放流動與基礎設施的老化損壞都是客觀獨立發生的。
+          </p>
+
+          <h4 class="font-bold text-slate-800 text-lg">產品：Silver Sales Company 的流量計</h4>
+          <p>
+            Silver Sales Company 銷售用於量測大型管道和渠道水流的聲學多普勒流量計（acoustic Doppler flow meters）。Silver Sales Company 流量計的量測精度顯著高於競爭對手的儀表，尤其在嚴苛與複雜的安裝環境下表現更為突出。這些嚴苛情境包括：工程師需要量測清水或廢水，但管內水流呈現湍流（turbulent）、含有大量污濁雜質、流速異常緩慢或極快、出現逆向流動，或是管道處於非滿管狀態。競爭對手產品的精確度通常在實際流速的 <strong>±10%</strong> 左右；而 Silver Sales Company 流量計的量測精度則高達 <strong>±2%</strong> 以內。市場上幾乎沒有直接同級的競爭對手，儘管有大約 10 家公司銷售精度較低、且價格便宜許多的儀表。一套典型的 Silver Sales Company 流量計安裝費用約為 <strong>20,000 美元</strong>，而競爭對手的低精度儀表售價可能僅為 <strong>2,000 至 4,000 美元</strong>。
+          </p>
+          <p>
+            Silver Sales Company 流量計的換能器（transducers）能夠同時測量管道或渠道多個橫截面的水流速度。嵌入訊號處理軟體中的專利演算法會在數據採集時進行即時積分運算，並將其傳輸至製程儀表、個人電腦或其他終端設備。專利的換能器設計與訊號處理演算法，賦予了 Silver Sales Company 流量計無可比擬的精準度優勢。
+          </p>
+
+          <h4 class="font-bold text-slate-800 text-lg">服務（Services）</h4>
+          <p>
+            除了銷售由 Ring Manufacturing 製造的流量計外，Silver Sales Company Technologies 還執行廢水系統評估與流量監測服務。公司的檢測發現被廣泛應用於後續的工程規劃與設計。公司提供的服務包括：閉路電視（CCTV）管道內部檢測、人工進入管道內部檢測、人孔（manhole）、抽水泵站及其他相關附屬結構檢測、水質取樣，以及流量監測（使用 Silver Sales Company 流量計技術）。
+          </p>
+          <p>
+            Silver Sales Company 的部分專業服務轉包給外部專業廠商執行，這些轉包項目包括：潛水員或聲吶（sonar）管道檢測、管道高壓清洗、管道與人孔腐蝕狀況檢驗、工程測量及土方開挖等。
+          </p>
+          <p>
+            服務通常直接銷售給政府管理機構（例如廢水處理廠），或銷售給為該機構提供服務並需要執行檢測的工程顧問公司。一旦合約達成協議並執行完畢，公司即向客戶開具請款發票。大多數客戶在 30 至 60 天內付款。服務承包商的挑選主要取決於過往實績與個人信任關係。Silver Sales Company 的服務合約通常是透過議價（negotiated）取得，而非公開競標（not bid）；買方通常不會強硬殺價，傾向於成為價格接受者（price takers）。
+          </p>
+
+          <h4 class="font-bold text-slate-800 text-lg">生產製造（Production）</h4>
+          <p>
+            Ring Manufacturing 在其同一座工廠內同時生產 Silver Sales Company 與 Ring Manufacturing 自家的產品。生產過程需要極高水準的精密工藝與裝配經驗，才能將壓電式換能器（piezo-electric transducers）精確地嵌入流量計的外殼中。此外，Ring Manufacturing 必須確保整套 Silver Sales Company 流量計設備能夠在清水或污水中連續運作數年而無需人工維護。
+          </p>
+          <p>
+            在 2000 年期間，由 Ring Manufacturing 製造並由 Silver Sales Company 售出、安裝在客戶管道系統中的流量計，有<strong>近 25% 開始出現滲漏或電子電路失效故障</strong>。一旦發生這種情況，Silver Sales Company 必須迅速做出反應，派遣人員前往現場進行搶修或更換。損壞的設備被退回 Ring Manufacturing 進行維修或更換。設備故障會使 Silver Sales Company 每次增加高達 <strong>10,000 美元</strong>的額外支出，不僅讓客戶深感挫折不滿，更迫使 Silver Sales Company 的技術服務人員從其他收費專案中抽離。馬克·米勒與 Ring Manufacturing 的工程師共同合作改進設計，取得了一定成效，但截至 2003 年仍存在品質隱患。Ring Manufacturing 於 2002 年通過了 ISO-9001 認證。
+          </p>
+          <p>
+            Ring Manufacturing 銷售給 Silver Sales Company 的流量計內部移轉價格，是基於包含負擔人工（burdened labor）的製造成本，再加上使 Ring Manufacturing 獲取 <strong>40% 毛利率（gross margin）</strong>的加成來計算。負擔人工包括工資加上監督、培訓與行政管理間接費用的分攤。原本預期隨著出貨量上升與 Ring Manufacturing 沿著生產學習曲線向下移動，生產成本將逐步下降，進而降低內部移轉價格。
+          </p>
+
+          <h4 class="font-bold text-slate-800 text-lg">財務管理（Financial Management）</h4>
+          <p>
+            Ring Manufacturing 的財務長（CFO）傑克·德米特里厄斯（Jake Demetrius）同時兼任 Silver Sales Company 的財務長。德米特里厄斯的薪水由 Ring 發放，並直接向林恩彙報。而他的助理則由 Silver Sales Company 支付薪水，負責處理 Silver Sales Company 的日常簿記會計工作。
+          </p>
+          <p>
+            德米特里厄斯身兼兩家公司 CFO 的職位，使他完全掌控了兩家公司之間的內部現金流調撥，以及 Silver Sales Company 與銀行、供應商、美國國稅局（IRS）等其他外部財務機構的關係。
+          </p>
+          <p>
+            席爾弗與德米特里厄斯之間關係極度緊張。例如，在兩位總裁（席爾弗與林恩）的一次正式對話中，席爾弗十分憤怒，因為德米特里厄斯或其助理為 Silver Sales Company 編制的一份現金流試算表，被席爾弗查出存在多處重大錯誤，嚴重扭曲了公司的真實財務狀況。林恩的反應則是聲稱對此事毫不知情。當席爾弗堅持並告訴林恩他無法與一位工作帳目令人無法信任的 CFO 共事時，林恩數次刻意試圖將對話焦點從人事管理問題轉移到工程技術問題上。
+          </p>
+          <p>
+            Silver Sales Company 流量計產品漫長的銷售週期經常導致公司面臨現金流短缺問題，因為公司成長越快，所需的營運週轉現金就越龐大。至 2003 年 3 月，席爾弗預估公司下個月將出現約 <strong>100,000 美元</strong>的現金缺口。席爾弗早已預見這一問題，但德米特里厄斯此前斷然拒絕提前向銀行申請信用貸款額度（bank line of credit）。
+          </p>
+
+          <h4 class="font-bold text-slate-800 text-lg">核心人物（Key Players）</h4>
+          <p>
+            <strong>格蘭特·席爾弗（Grant Silver）：</strong>擁有科羅拉多州立大學土木工程理學士學位。他是加州註冊專業工程師（Registered Professional Engineer），並擁有加州特許總承包工程師執照（Licensed General Engineering Contractor）。在創立 Silver Sales Company 之前，他曾任職於一家競爭對手的流量計製造商。他在土木工程規劃、設計與施工領域擁有豐富歷練，在污水基礎設施狀況評估領域擁有 13 年專業經驗。這一深厚背景為他在水務行業、特別是在工程採購買家心目中樹立了極高的技術權威與公信力。他持有 Silver Sales Company <strong>31%</strong> 的股份。
+          </p>
+          <p>
+            <strong>馬克·米勒（Mark Miller）：</strong>副總裁，擁有加州大學物理學博士學位。他是流體力學（fluid flow mechanics）領域的核心專家。他持有 Silver Sales Company <strong>3.5%</strong> 的股份。
+          </p>
+          <p>
+            <strong>法蘭克·林恩（Frank Ring）：</strong>Ring Manufacturing 總裁，持有 Silver Sales Company <strong>62%</strong> 的股份。剩餘 <strong>3.5%</strong> 的股份由一名已離職的前員工持有。林恩與肯·鄧拉普（Ken Dunlap）於 1982 年基於他們研發的第一台聲學剖面儀共同創立了 Ring Manufacturing。在典型的高科技新創傳統中，Ring Manufacturing 起初誕生於林恩的家中進行產品研發。在獲得 NASA 與埃克森美孚（Exxon）的初期資金資助後完成產品開發，隨後公司擴張並搬入商業辦公大樓。
           </p>
         </section>
 
+        <!-- THE FLOW MEASUREMENT INDUSTRY -->
         <section class="space-y-4">
-          <h3 class="text-xl font-extrabold text-slate-900 border-b border-slate-200 pb-2">近期發展：英國代表的併購要約</h3>
+          <h3 class="text-xl font-extrabold text-slate-900 border-b border-slate-200 pb-2">水流量測行業背景（THE FLOW MEASUREMENT INDUSTRY）</h3>
           <p>
-            英國經銷商代表安德魯·曼德森與馬克·巴里爾表達希望加深企業合作關係（合併或併購）的強烈意向，並透露已有潛在投資人願意出資支持。席爾弗陷入對 31% 股權價值、永久授權合約價值與 Ring 是否願意釋出控制權的深度抉擇。
+            水資源管理大致可分為兩大範疇：<strong>原水（raw water）</strong>與<strong>廢水（wastewater）</strong>。原水的精確量測對於水費計費與配水管理至關重要，全球最乾旱缺水的地區對量測精度最為關切。廢水的精確量測則對於水污染控制與預防必不可少。
+          </p>
+
+          <h4 class="font-bold text-slate-800 text-lg">灌溉與原水（Irrigation and Raw Water）</h4>
+          <p>
+            灌溉與原水計量是由買賣雙方的經濟利益所驅動的，特別是在水資源稀缺且因此價格昂貴的全球乾旱地區。傳統儀表的量測精確度普遍落在 <strong>±10%</strong> 的範圍內。換言之，一個被收取 1,000,000 加侖水費的機構，實際收到的水量可能低至 900,000 加侖，也可能高達 1,100,000 加侖。如此巨大的量測誤差往往導致數百萬美元的計費帳單錯誤。
+          </p>
+
+          <h4 class="font-bold text-slate-800 text-lg">廢水（Wastewater）</h4>
+          <p>
+            廢水的收集、輸送、處理與排放是人類公共衛生與污染防治的基本需求。人類生活排泄物與工業生產過程都會產生廢水。若無妥善處理，廢水會造成土地與水源污染。水污染會使水體惡化，導致其不再適合飲用、捕魚、游泳及其他水上活動。
+          </p>
+          <p>
+            已開發國家的城市均建有管道、檢修結構（人孔）與處理設施來處理廢水。廢水系統基礎設施通常是城市所擁有的最有價值的實體資產，然而多數城市的廢水基礎設施卻處於年久失修的糟糕狀態。美國環境保護署（EPA）估計需要耗資數千億美元來檢測評估現有基礎設施的狀況，並進行修復、整建或汰換。此外，像拉斯維加斯和鳳凰城等快速成長的城市也需要龐大的新建基礎設施投資。
+          </p>
+
+          <h4 class="font-bold text-slate-800 text-lg">流量計的採購與銷售週期（Flow Meters）</h4>
+          <p>
+            流量計通常只是大型建設專案中的一小部分，例如一座新建的污水處理廠或防洪監測系統。這些專案通常由水務使用機構委託外部土木工程顧問公司進行設計。多數使用機構是州、省或市政府，在系統完工後負責營運維護。在一個 1,000 萬美元的專案中，流量監測設備可能僅佔 10 萬美元。土木工程師在設計階段將流量計納入規格指定，隨後水務機構發包給營造建設公司施工建造。這一採購程序造就了漫長的銷售週期：銷售代表向土木設計工程師推介，流量計被寫入設計圖並獲得機構批准，營造公司完成專案建設，最後產品驗收並支付貨款——這整個流程很容易持續<strong>三個月到一年以上</strong>。
           </p>
         </section>
 
-        <!-- Exhibits Section -->
+        <!-- RECENT DEVELOPMENTS -->
+        <section class="space-y-4">
+          <h3 class="text-xl font-extrabold text-slate-900 border-b border-slate-200 pb-2">近期發展（RECENT DEVELOPMENTS）</h3>
+          <p>
+            一家在英國代理 Silver Sales Company 產品的公司對 Silver Sales Company 流量計的卓越性能印象深刻，且其核心專業人員非常享受與席爾弗及米勒共事。雙方在各自前往對方公司出差期間，曾受邀到彼此家中作客，建立了深厚的私人交情。
+          </p>
+          <p>
+            這家英國公司表達了希望在兩家公司之間建立更緊密企業關係（合併或併購，merger or acquisition）的強烈興趣，並進一步透露，他們已經有一位潛在投資人（potential investor）有興趣出資支持其併購意願。席爾弗不禁思索，這是否能幫助他將過去幾年來所創造的 Silver Sales Company 增值變現？但這同時也為他帶來了關於此項潛在聯盟的諸多疑問，這些問題包括：
+          </p>
+          <ul class="list-disc list-inside space-y-2 pl-4 text-slate-800 bg-slate-50 p-5 rounded-xl border border-slate-200">
+            <li>鑑於林恩持有公司 62% 的控制性股權，且 Ring Manufacturing 擁有全部智慧財產權，這家英國公司是否會願意單獨買下席爾弗手中 31% 的股權？</li>
+            <li>Silver Sales Company 擁有永久銷售 Ring Manufacturing 流量計的授權合約。這層授權關係的價值究竟幾何？這種專屬排他性質對於評估 Silver Sales Company 的企業價值有多關鍵？</li>
+            <li>Silver Sales Company 的真實企業價值到底是多少？</li>
+            <li>如果沒有新的外部資金注入，Silver Sales Company 還能持續成長多久？如果有新資金注入，它又能以多快的速度成長？</li>
+            <li>如果英國公司願意收購整個 Silver Sales Company，該如何設計一項能讓林恩點頭接受的交易架構？林恩是否會願意將其在 Silver Sales Company 的股權比例降至 50% 以下？</li>
+            <li>在某種新的企業聯盟架構下，席爾弗個人的職務與工作將會發生什麼變化？</li>
+          </ul>
+          <p class="mt-4">
+            當席爾弗反覆權衡這些問題時，他不斷提醒自己以下三項現實：
+          </p>
+          <ul class="list-disc list-inside space-y-1.5 pl-4 text-slate-800 font-medium">
+            <li>林恩有時似乎對維持個人控制權比追求最大經濟價值更感興趣。</li>
+            <li>來自 CFO 德米特里厄斯的財務分析報告並非總是值得信賴。</li>
+            <li>Silver Sales Company 正頻繁遭遇嚴重的現金流短缺擠壓。</li>
+          </ul>
+        </section>
+
+        <!-- Exhibits Section (100% Complete Rows from PDF) -->
         <section class="space-y-6 pt-6 border-t-2 border-slate-200">
-          <h3 class="text-xl font-extrabold text-slate-900">附錄財務報表（原案完整數據）</h3>
+          <h3 class="text-xl font-extrabold text-slate-900">附錄財務報表（原案完整數據逐項翻譯）</h3>
 
           <!-- Exhibit 1 Table -->
           <div class="space-y-3">
@@ -914,16 +1049,33 @@
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200">
+                  <tr class="bg-slate-50 font-bold"><td colspan="5" class="py-2 px-4 text-slate-800">流動資產 (Current Assets)</td></tr>
                   <tr><td class="py-2 px-4 pl-8">現金 (Cash)</td><td class="text-right px-3 font-mono">7</td><td class="text-right px-3 font-mono">38</td><td class="text-right px-3 font-mono">26</td><td class="text-right px-3 font-mono">63</td></tr>
                   <tr><td class="py-2 px-4 pl-8">應收帳款 (Trade receivables)</td><td class="text-right px-3 font-mono">428</td><td class="text-right px-3 font-mono">796</td><td class="text-right px-3 font-mono">792</td><td class="text-right px-3 font-mono">1,022</td></tr>
                   <tr><td class="py-2 px-4 pl-8">存貨 (Inventory)</td><td class="text-right px-3 font-mono">95</td><td class="text-right px-3 font-mono">53</td><td class="text-right px-3 font-mono">302</td><td class="text-right px-3 font-mono">128</td></tr>
-                  <tr class="font-bold bg-slate-50"><td class="py-2 px-4">流動資產合計</td><td class="text-right px-3 font-mono">530</td><td class="text-right px-3 font-mono">890</td><td class="text-right px-3 font-mono">1,121</td><td class="text-right px-3 font-mono">1,222</td></tr>
+                  <tr><td class="py-2 px-4 pl-8">遞延所得稅資產 (Deferred income taxes)</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">3</td><td class="text-right px-3 font-mono">1</td><td class="text-right px-3 font-mono">9</td></tr>
+                  <tr class="font-bold bg-slate-50"><td class="py-2 px-4">流動資產合計 (Total Current Assets)</td><td class="text-right px-3 font-mono">530</td><td class="text-right px-3 font-mono">890</td><td class="text-right px-3 font-mono">1,121</td><td class="text-right px-3 font-mono">1,222</td></tr>
+                  <tr><td class="py-2 px-4">固定資產淨額 (Fixed Assets)</td><td class="text-right px-3 font-mono">340</td><td class="text-right px-3 font-mono">213</td><td class="text-right px-3 font-mono">122</td><td class="text-right px-3 font-mono">216</td></tr>
+                  <tr><td class="py-2 px-4">存出保證金 (Deposits)</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">4</td></tr>
+                  <tr><td class="py-2 px-4">長期遞延所得稅資產 (Deferred income taxes)</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">26</td><td class="text-right px-3 font-mono">32</td><td class="text-right px-3 font-mono">22</td></tr>
                   <tr class="font-black bg-indigo-50 text-indigo-900 border-t-2 border-indigo-200"><td class="py-2.5 px-4">資產總計 (Total Assets)</td><td class="text-right px-3 font-mono">870</td><td class="text-right px-3 font-mono">1,129</td><td class="text-right px-3 font-mono">1,275</td><td class="text-right px-3 font-mono">1,464</td></tr>
+                  
+                  <tr class="bg-slate-50 font-bold"><td colspan="5" class="py-2 px-4 text-slate-800">負債與股東權益 (Liabilities and Stockholder's Equity) — 流動負債 (Current Liabilities)</td></tr>
+                  <tr><td class="py-2 px-4 pl-8">一年內到期應付票據 (Current portion of notes)</td><td class="text-right px-3 font-mono">269</td><td class="text-right px-3 font-mono">150</td><td class="text-right px-3 font-mono">75</td><td class="text-right px-3 font-mono">76</td></tr>
+                  <tr><td class="py-2 px-4 pl-8">一年內到期融資租賃負債 (Current portion capitalized lease)</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">26</td></tr>
+                  <tr><td class="py-2 px-4 pl-8">應付帳款 (Accounts payable)</td><td class="text-right px-3 font-mono">350</td><td class="text-right px-3 font-mono">304</td><td class="text-right px-3 font-mono">397</td><td class="text-right px-3 font-mono">397</td></tr>
+                  <tr><td class="py-2 px-4 pl-8">應計未付費用 (Accrued expenses)</td><td class="text-right px-3 font-mono">51</td><td class="text-right px-3 font-mono">41</td><td class="text-right px-3 font-mono">54</td><td class="text-right px-3 font-mono">178</td></tr>
+                  <tr><td class="py-2 px-4 pl-8">應付所得稅 (Income taxes payable)</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">7</td><td class="text-right px-3 font-mono">10</td><td class="text-right px-3 font-mono">7</td></tr>
+                  <tr class="font-bold bg-slate-50"><td class="py-2 px-4">流動負債合計 (Total Current Liabilities)</td><td class="text-right px-3 font-mono">670</td><td class="text-right px-3 font-mono">502</td><td class="text-right px-3 font-mono">536</td><td class="text-right px-3 font-mono">684</td></tr>
+                  <tr><td class="py-2 px-4">長期應付票據，減一年內到期部分 (Notes payable, less current portion)</td><td class="text-right px-3 font-mono">784</td><td class="text-right px-3 font-mono">835</td><td class="text-right px-3 font-mono">924</td><td class="text-right px-3 font-mono">848</td></tr>
+                  <tr><td class="py-2 px-4">長期融資租賃負債，減一年內到期部分 (Capitalized lease obligation)</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">-</td><td class="text-right px-3 font-mono">102</td></tr>
                   <tr class="font-bold"><td class="py-2 px-4">負債總額 (Total Liabilities)</td><td class="text-right px-3 font-mono">1,454</td><td class="text-right px-3 font-mono">1,337</td><td class="text-right px-3 font-mono">1,460</td><td class="text-right px-3 font-mono">1,634</td></tr>
-                  <tr class="font-bold text-rose-700 bg-rose-50/50"><td class="py-2 px-4">股東權益赤字 (Stockholder's Deficit)</td><td class="text-right px-3 font-mono">(584)</td><td class="text-right px-3 font-mono">(208)</td><td class="text-right px-3 font-mono">(185)</td><td class="text-right px-3 font-mono">(170)</td></tr>
+                  <tr class="font-bold text-rose-700 bg-rose-50/50"><td class="py-2 px-4">股東權益（赤字） (Stockholder's Equity / Deficit)</td><td class="text-right px-3 font-mono">(584)</td><td class="text-right px-3 font-mono">(208)</td><td class="text-right px-3 font-mono">(185)</td><td class="text-right px-3 font-mono">(170)</td></tr>
+                  <tr class="font-black bg-indigo-50 text-indigo-900 border-t-2 border-indigo-200"><td class="py-2.5 px-4">負債與股東權益總計 (Total Liabilities and Stockholder's Equity)</td><td class="text-right px-3 font-mono">870</td><td class="text-right px-3 font-mono">1,129</td><td class="text-right px-3 font-mono">1,275</td><td class="text-right px-3 font-mono">1,464</td></tr>
                 </tbody>
               </table>
             </div>
+            <p class="text-xs text-slate-500 italic">資料來源：由 Ring Manufacturing 財務長 Jake Demetrius 編制之內部財務文件。</p>
           </div>
 
           <!-- Exhibit 2 Table -->
@@ -934,26 +1086,31 @@
                 <thead class="bg-slate-100 text-slate-700 font-mono">
                   <tr>
                     <th class="py-2.5 px-4">會計科目</th>
-                    <th class="py-2.5 px-2 text-right">1998</th>
-                    <th class="py-2.5 px-2 text-right">1999</th>
-                    <th class="py-2.5 px-2 text-right">2000</th>
-                    <th class="py-2.5 px-2 text-right">2001</th>
-                    <th class="py-2.5 px-2 text-right">2002</th>
-                    <th class="py-2.5 px-2 text-right bg-amber-50">2003*</th>
-                    <th class="py-2.5 px-2 text-right">2004</th>
-                    <th class="py-2.5 px-2 text-right">2005</th>
+                    <th class="py-2.5 px-2 text-right">1998 (實際)</th>
+                    <th class="py-2.5 px-2 text-right">1999 (實際)</th>
+                    <th class="py-2.5 px-2 text-right">2000 (實際)</th>
+                    <th class="py-2.5 px-2 text-right">2001 (實際)</th>
+                    <th class="py-2.5 px-2 text-right">2002 (預測)</th>
+                    <th class="py-2.5 px-2 text-right bg-amber-50">2003 (預測)*</th>
+                    <th class="py-2.5 px-2 text-right">2004 (預測)</th>
+                    <th class="py-2.5 px-2 text-right">2005 (預測)</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200">
                   <tr class="font-bold"><td class="py-2 px-4 text-slate-900">營業收入 (Sales)</td><td class="text-right px-2 font-mono">1,924</td><td class="text-right px-2 font-mono">2,154</td><td class="text-right px-2 font-mono">2,417</td><td class="text-right px-2 font-mono">3,317</td><td class="text-right px-2 font-mono">4,000</td><td class="text-right px-2 font-mono bg-amber-50 font-bold text-amber-800">4,800*</td><td class="text-right px-2 font-mono">5,600</td><td class="text-right px-2 font-mono">6,800</td></tr>
                   <tr><td class="py-2 px-4 text-slate-600">營業成本 (COGS)</td><td class="text-right px-2 font-mono">826</td><td class="text-right px-2 font-mono">1,354</td><td class="text-right px-2 font-mono">1,580</td><td class="text-right px-2 font-mono">2,177</td><td class="text-right px-2 font-mono">2,400</td><td class="text-right px-2 font-mono bg-amber-50">3,200</td><td class="text-right px-2 font-mono">3,700</td><td class="text-right px-2 font-mono">4,400</td></tr>
                   <tr class="font-bold bg-slate-50"><td class="py-2 px-4 text-slate-800">毛利 (Gross Profit)</td><td class="text-right px-2 font-mono">1,098</td><td class="text-right px-2 font-mono">800</td><td class="text-right px-2 font-mono">837</td><td class="text-right px-2 font-mono">1,140</td><td class="text-right px-2 font-mono">1,600</td><td class="text-right px-2 font-mono bg-amber-50">1,600</td><td class="text-right px-2 font-mono">1,900</td><td class="text-right px-2 font-mono">2,400</td></tr>
-                  <tr><td class="py-2 px-4 text-slate-600">營業費用 (SG&A)</td><td class="text-right px-2 font-mono">1,229</td><td class="text-right px-2 font-mono">398</td><td class="text-right px-2 font-mono">692</td><td class="text-right px-2 font-mono">1,047</td><td class="text-right px-2 font-mono">1,300</td><td class="text-right px-2 font-mono bg-amber-50">1,400</td><td class="text-right px-2 font-mono">1,400</td><td class="text-right px-2 font-mono">1,400</td></tr>
-                  <tr class="font-bold"><td class="py-2 px-4 text-slate-800">營業利益</td><td class="text-right px-2 font-mono text-rose-700">(131)</td><td class="text-right px-2 font-mono">402</td><td class="text-right px-2 font-mono">145</td><td class="text-right px-2 font-mono">93</td><td class="text-right px-2 font-mono">300</td><td class="text-right px-2 font-mono bg-amber-50">200</td><td class="text-right px-2 font-mono">500</td><td class="text-right px-2 font-mono">1,000</td></tr>
-                  <tr class="font-black bg-indigo-50 text-indigo-900 border-t-2 border-indigo-200"><td class="py-2.5 px-4">稅前淨利</td><td class="text-right px-2 font-mono text-rose-700">(209)</td><td class="text-right px-2 font-mono">333</td><td class="text-right px-2 font-mono">52</td><td class="text-right px-2 font-mono">24</td><td class="text-right px-2 font-mono">230</td><td class="text-right px-2 font-mono bg-amber-50 font-bold">132</td><td class="text-right px-2 font-mono font-bold">434</td><td class="text-right px-2 font-mono font-bold">940</td></tr>
+                  <tr><td class="py-2 px-4 text-slate-600">銷售、一般及行政費用 (SG&A)</td><td class="text-right px-2 font-mono">1,229</td><td class="text-right px-2 font-mono">398</td><td class="text-right px-2 font-mono">692</td><td class="text-right px-2 font-mono">1,047</td><td class="text-right px-2 font-mono">1,300</td><td class="text-right px-2 font-mono bg-amber-50">1,400</td><td class="text-right px-2 font-mono">1,400</td><td class="text-right px-2 font-mono">1,400</td></tr>
+                  <tr class="font-bold"><td class="py-2 px-4 text-slate-800">營業利益 (Income from Operations)</td><td class="text-right px-2 font-mono text-rose-700">(131)</td><td class="text-right px-2 font-mono">402</td><td class="text-right px-2 font-mono">145</td><td class="text-right px-2 font-mono">93</td><td class="text-right px-2 font-mono">300</td><td class="text-right px-2 font-mono bg-amber-50">200</td><td class="text-right px-2 font-mono">500</td><td class="text-right px-2 font-mono">1,000</td></tr>
+                  <tr><td class="py-2 px-4 text-slate-600">利息費用 (Interest expense)</td><td class="text-right px-2 font-mono">78</td><td class="text-right px-2 font-mono">69</td><td class="text-right px-2 font-mono">93</td><td class="text-right px-2 font-mono">69</td><td class="text-right px-2 font-mono">70</td><td class="text-right px-2 font-mono bg-amber-50">68</td><td class="text-right px-2 font-mono">66</td><td class="text-right px-2 font-mono">60</td></tr>
+                  <tr class="font-black bg-indigo-50 text-indigo-900 border-t-2 border-indigo-200"><td class="py-2.5 px-4">稅前淨利 (Income before Tax)</td><td class="text-right px-2 font-mono text-rose-700">(209)</td><td class="text-right px-2 font-mono">333</td><td class="text-right px-2 font-mono">52</td><td class="text-right px-2 font-mono">24</td><td class="text-right px-2 font-mono">230</td><td class="text-right px-2 font-mono bg-amber-50 font-bold">132</td><td class="text-right px-2 font-mono font-bold">434</td><td class="text-right px-2 font-mono font-bold">940</td></tr>
                 </tbody>
               </table>
             </div>
+            <p class="text-xs text-slate-500 italic leading-relaxed">
+              * 附註：格蘭特·席爾弗（Grant Silver）預測 2003 年銷售額將達到 600 萬美元。他並不同意德米特里厄斯所做的保守預測。<br>
+              資料來源：財務預測由財務長 Jake Demetrius 於 2002 年 7 月編制。部分數字已進行掩飾或修改處理。
+            </p>
           </div>
         </section>
       </div>
@@ -963,7 +1120,7 @@
 
   <footer class="border-t border-slate-200 bg-white py-5 mt-10 text-center text-sm text-slate-500">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span class="font-medium">Richard Ivey School of Business · Case 9B09M095 互動教學解析系統（完整角色股權版）</span>
+      <span class="font-medium">Richard Ivey School of Business · Case 9B09M095 互動教學解析系統（完整全譯版）</span>
       <span class="text-xs text-slate-400">個案研討：國際併購、創始人退出機制與少數股權治理</span>
     </div>
   </footer>
@@ -974,71 +1131,61 @@
         name: "1. Grant Silver (格蘭特·席爾弗)",
         badge: "持股 SSC 31% · 總裁兼創辦人",
         role: "所在公司：Silver Sales Company (SSC) · 加州註冊土木工程師",
-        desc: "【所在公司與持股】擔任 Silver Sales Company 總裁，個人持有 SSC 31% 股權，為最大少數股東。
-【對個案的影響】憑藉 13 年水務管網評估專業與土木顧問人脈，將 SSC 從零打造成 400 萬美元營收的企業。然而因大股東 Frank Ring 掌控 62% 股權且拒絕釋股，Silver 雖投入巨量「汗水權益（Sweat Equity）」卻無法變現。他是尋求個人退場策略（Exit Strategy）的核心主角，積極推動與英國買方的併購評估。"
+        desc: "【所在公司與持股】擔任 Silver Sales Company 總裁，個人持有 SSC 31% 股權，為最大少數股東。\n【對個案的影響】憑藉 13 年水務管網評估專業與土木顧問人脈，將 SSC 從零打造成 400 萬美元營收的企業。然而因大股東 Frank Ring 掌控 62% 股權且拒絕釋股，Silver 雖投入巨量「汗水權益（Sweat Equity）」卻無法變現。他是尋求個人退場策略（Exit Strategy）的核心主角，積極推動與英國買方的併購評估。"
       },
       miller: {
         name: "2. Mark Miller, Ph.D. (馬克·米勒)",
         badge: "持股 SSC 3.5% · 技術副總裁",
         role: "所在公司：Silver Sales Company (SSC)（原任職 Ring Mfg）",
-        desc: "【所在公司與持股】擔任 Silver Sales Company 副總裁，個人持有 SSC 3.5% 股權。
-【對個案的影響】加州大學物理博士與流體力學專家。在 Ring 任職期間最早提出將海洋聲學技術應用於人造渠道管網，直接催生了 SSC 的創立。2000 年爆發 25% 漏水與電路故障時，由他負責與母廠工程師協調改良設計，並與英國代理商建立了良好的技術信任關係。"
+        desc: "【所在公司與持股】擔任 Silver Sales Company 副總裁，個人持有 SSC 3.5% 股權。\n【對個案的影響】加州大學物理博士與流體力學專家。在 Ring 任職期間最早提出將海洋聲學技術應用於人造渠道管網，直接催生了 SSC 的創立。2000 年爆發 25% 漏水與電路故障時，由他負責與母廠工程師協調改良設計，並與英國代理商建立了良好的技術信任關係。"
       },
       ex_emp: {
         name: "3. 已離職前員工 (Ex-employee)",
         badge: "持股 SSC 3.5% · 早期少數股東",
         role: "所在公司：已離開 SSC（不參與現有經營）",
-        desc: "【所在公司與持股】已離開公司，但仍持有 Silver Sales Company 最後 3.5% 的股權。
-【對個案的影響】雖不再參與 SSC 日常營運，但在資本結構上與 Mark Miller 合計佔有 7% 的少數股權。若英國買方提出 100% 全面收購 SSC，必須將這部分外部散股納入收購要約與估值清算範圍。"
+        desc: "【所在公司與持股】已離開公司，但仍持有 Silver Sales Company 最後 3.5% 的股權。\n【對個案的影響】雖不再參與 SSC 日常營運，但在資本結構上與 Mark Miller 合計佔有 7% 的少數股權。若英國買方提出 100% 全面收購 SSC，必須將這部分外部散股納入收購要約與估值清算範圍。"
       },
       assistant: {
         name: "4. 財務長助理 (Demetrius's Assistant)",
         badge: "無持股 · 簿記會計執行者",
         role: "所在公司：由 SSC 支付薪水，但受 Ring CFO 指揮",
-        desc: "【所在公司與持股】無持股。薪資由 Silver Sales Company 支付，負責 SSC 日常帳務記帳，但匯報與管理權完全歸屬於 Ring 母廠 CFO Jake Demetrius。
-【對個案的影響】參與編制了被 Grant Silver 查出「存在多處重大錯誤」的現金流試算表，突顯出 SSC 雖然自行負擔人事成本，卻無法掌握獨立透明的財務資訊。"
+        desc: "【所在公司與持股】無持股。薪資由 Silver Sales Company 支付，負責 SSC 日常帳務記帳，但匯報與管理權完全歸屬於 Ring 母廠 CFO Jake Demetrius。\n【對個案的影響】參與編制了被 Grant Silver 查出「存在多處重大錯誤」的現金流試算表，突顯出 SSC 雖然自行負擔人事成本，卻無法掌握獨立透明的財務資訊。"
       },
       demetrius: {
         name: "5. Jake Demetrius (傑克·德米特里厄斯)",
         badge: "無持股 · 雙重兼任財務長 (CFO)",
         role: "所在公司：Ring Manufacturing 財務長 兼任 SSC 財務長",
-        desc: "【所在公司與持股】無持股。本職為 Ring Manufacturing 財務長，薪資由 Ring 發放並單向向 Frank Ring 負責，同時兼任 SSC 財務長。
-【對個案的影響】掌握兩公司間現金調撥與銀行往來大權。他斷然拒絕為高成長的 SSC 提前申請銀行信貸額度，直接導致 2003 年 4 月面臨 10 萬美元現金缺口；此外，他編制的財務預測過於保守且試算表錯誤百出，引發 Silver 強烈不信任，成為加劇內部治理分裂的關鍵推手。"
+        desc: "【所在公司與持股】無持股。本職為 Ring Manufacturing 財務長，薪資由 Ring 發放並單向向 Frank Ring 負責，同時兼任 SSC 財務長。\n【對個案的影響】掌握兩公司間現金調撥與銀行往來大權。他斷然拒絕為高成長的 SSC 提前申請銀行信貸額度，直接導致 2003 年 4 月面臨 10 萬美元現金缺口；此外，他編制的財務預測過於保守且試算表錯誤百出，引發 Silver 強烈不信任，成為加劇內部治理分裂的關鍵推手。"
       },
       ring_family: {
         name: "6. Frank Ring 的妻子與兩名兒子",
         badge: "家族成員 · 母廠正式員工",
         role: "所在公司：Ring Manufacturing 員工（受益於 Ring 家族控股）",
-        desc: "【所在公司與持股】三人皆受僱於母廠 Ring Manufacturing，透過 Frank Ring 對 Ring 的多數控股間接享有利益。
-【對個案的影響】顯示 Ring Manufacturing 具有濃厚的「家族企業（Family Business）」色彩。這種家族保護心態解釋了為何 Frank Ring 執著於維持母廠 40% 代工毛利與絕對控制權，抗拒任何可能削弱家族領地的外部併購與股權稀釋。"
+        desc: "【所在公司與持股】三人皆受僱於母廠 Ring Manufacturing，透過 Frank Ring 對 Ring 的多數控股間接享有利益。\n【對個案的影響】顯示 Ring Manufacturing 具有濃厚的「家族企業（Family Business）」色彩。這種家族保護心態解釋了為何 Frank Ring 執著於維持母廠 40% 代工毛利與絕對控制權，抗拒任何可能削弱家族領地的外部併購與股權稀釋。"
       },
       dunlap: {
         name: "7. Ken Dunlap (肯·鄧拉普)",
         badge: "Ring 共同創辦人 · 技術先驅",
         role: "所在公司：Ring Manufacturing（1982 年共同創辦）",
-        desc: "【所在公司與持股】1982 年與 Frank Ring 共同創辦 Ring Manufacturing（目前 Ring 母廠多數股權由 Frank Ring 持有）。
-【對個案的影響】與 Frank Ring 共同研發出第一台聲學多普勒剖面儀，並爭取到 NASA 與 Exxon 的初期研發資金，奠定了母廠的核心專利技術基礎，是整個水文量測商業帝國的技術源頭。"
+        desc: "【所在公司與持股】1982 年與 Frank Ring 共同創辦 Ring Manufacturing（目前 Ring 母廠多數股權由 Frank Ring 持有）。\n【對個案的影響】與 Frank Ring 共同研發出第一台聲學多普勒剖面儀，並爭取到 NASA 與 Exxon 的初期研發資金，奠定了母廠的核心專利技術基礎，是整個水文量測商業帝國的技術源頭。"
       },
       ring: {
         name: "8. Frank Ring (法蘭克·林恩)",
         badge: "透過母廠控股 SSC 62% · 絕對控制權人",
         role: "所在公司：Ring Manufacturing 總裁兼多數股東",
-        desc: "【所在公司與持股】擔任 Ring Manufacturing 總裁並持有 Ring 大多數股權，而 Ring 持有 Silver Sales Company 62% 股份，同時擁有全部流量計智慧財產權與製造工藝。
-【對個案的影響】握有 SSC 董事會與股東會的絕對否決權。他工程師性格濃厚、極度看重控制權、縱容 CFO 掣肘並迴避人事矛盾。他不願將股權降至 50% 以下的態度，是 Grant Silver 退場與英國併購案能否成局的最大決定性變數。"
+        desc: "【所在公司與持股】擔任 Ring Manufacturing 總裁並持有 Ring 大多數股權，而 Ring 持有 Silver Sales Company 62% 股份，同時擁有全部流量計智慧財產權與製造工藝。\n【對個案的影響】握有 SSC 董事會與股東會的絕對否決權。他工程師性格濃厚、極度看重控制權、縱容 CFO 掣肘並迴避人事矛盾。他不願將股權降至 50% 以下的態度，是 Grant Silver 退場與英國併購案能否成局的最大決定性變數。"
       },
       uk_buyers: {
         name: "9. Andrew Mandelson & Mark Barrier",
         badge: "目前持股 0% · 擬發動併購/合併收購",
         role: "所在公司：英國經銷代理商（核心高管代表）",
-        desc: "【所在公司與持股】任職於代理 SSC 產品的英國公司（目前不持有 SSC 股份）。
-【對個案的影響】對 SSC 高精度流量計極為讚賞，並與 Grant Silver 及 Mark Miller 建立深厚私交（曾互訪作客）。2003 年初攜帶潛在投資人資金赴美提出併購或合併要約，成為打破 SSC 僵局、為 Silver 提供退場契機的關鍵外部催化劑。"
+        desc: "【所在公司與持股】任職於代理 SSC 產品的英國公司（目前不持有 SSC 股份）。\n【對個案的影響】對 SSC 高精度流量計極為讚賞，並與 Grant Silver 及 Mark Miller 建立深厚私交（曾互訪作客）。2003 年初攜帶潛在投資人資金赴美提出併購或合併要約，成為打破 SSC 僵局、為 Silver 提供退場契機的關鍵外部催化劑。"
       },
       uk_investor: {
         name: "10. 英國潛在投資人 (Potential Investor)",
         badge: "外部資金銀彈支持者 · 擬注資入股",
         role: "所在公司：英國投資機構或個人金主（支持 Mandelson 團隊）",
-        desc: "【所在公司與持股】為英國代理商提供併購資金的外部金主（目前未持有股份）。
-【對個案的影響】提供收購 Grant Silver 股權或整體併購 SSC 所需的現金銀彈，同時也能解決 SSC 面臨的 10 萬美元營運資金短缺。但其投資前提必定要求「人造渠道永久專屬授權」的法律穩定性以及合理的公司治理權。"
+        desc: "【所在公司與持股】為英國代理商提供併購資金的外部金主（目前未持有股份）。\n【對個案的影響】提供收購 Grant Silver 股權或整體併購 SSC 所需的現金銀彈，同時也能解決 SSC 面臨的 10 萬美元營運資金短缺。但其投資前提必定要求「人造渠道永久專屬授權」的法律穩定性以及合理的公司治理權。"
       }
     };
 
@@ -1136,18 +1283,6 @@
           row.style.display = 'none';
         }
       });
-    }
-
-    function toggleFaq(id) {
-      const el = document.getElementById(id);
-      const icon = document.getElementById(id + '-icon');
-      if (el.classList.contains('hidden')) {
-        el.classList.remove('hidden');
-        icon.innerText = '−';
-      } else {
-        el.classList.add('hidden');
-        icon.innerText = '+';
-      }
     }
 
     const relationNarratives = {
