@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BenQ-Siemens (A): Another Sony-Ericsson? 個案深度互動解析系統</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Microsoft JhengHei', '微軟正黑體', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              benq: '#6b21a8',      // BenQ Purple
+              siemens: '#009999',   // Siemens Teal
+              accent: '#4f46e5',    // Indigo
+              rose: '#e11d48'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f8fafc; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .tab-btn.active {
+      background-color: #eef2ff;
+      border-color: #6366f1;
+      color: #3730a3;
+      box-shadow: 0 1px 2px 0 rgba(99, 102, 241, 0.1);
+    }
+    .table-scroll-container {
+      max-height: 68vh;
+      overflow-y: auto;
+      overflow-x: auto;
+      position: relative;
+    }
+    .sticky-thead th {
+      position: sticky;
+      top: 0;
+      background-color: #f1f5f9;
+      z-index: 30;
+      box-shadow: inset 0 -2px 0 #cbd5e1, 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Header Section -->
+  <header class="border-b border-slate-200 bg-white sticky top-0 z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+      <div class="flex items-center space-x-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-700 via-indigo-600 to-teal-500 flex items-center justify-center shadow-md font-black text-xl text-white tracking-wider">
+          B-S
+        </div>
+        <div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">BenQ-Siemens (A): Another Sony-Ericsson?</h1>
+            <span class="text-sm px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200">NCCU-BA-KFH0011-02</span>
+          </div>
+          <p class="text-base text-slate-600 mt-1">國立政治大學企管個案｜明基併購西門子手機部門、PMI 整合戰略與台灣代工轉型品牌之決策解析</p>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Pills -->
+      <div class="flex items-center gap-3 flex-wrap text-sm">
+        <div class="px-4 py-2 rounded-xl bg-purple-50 border border-purple-200 flex items-center gap-2.5 shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-600 animate-pulse"></span>
+          <span class="text-slate-600 font-medium">BenQ 2004 營收:</span>
+          <span class="font-bold text-purple-800 text-base">$51 億 (手機 17%)</span>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-teal-50 border border-teal-200 flex items-center gap-2.5 shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-600 animate-pulse"></span>
+          <span class="text-slate-600 font-medium">Siemens 手機 2004 虧損:</span>
+          <span class="font-bold text-teal-800 text-base">3.6 億歐元</span>
+        </div>
+        <div class="px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-2.5 shadow-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <span class="text-slate-600 font-medium">Siemens 手機員工:</span>
+          <span class="font-bold text-rose-700 text-base">逾 6,000 人</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-2 sm:space-x-3 border-t border-slate-200 overflow-x-auto py-2.5 text-sm sm:text-base">
+      <button type="button" onclick="switchTab('timeline')" id="btn-timeline" class="tab-btn active px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2 border border-transparent whitespace-nowrap">
+        <span>📅</span> 全景脈絡時間軸
+      </button>
+      <button type="button" onclick="switchTab('ecosystem')" id="btn-ecosystem" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2 border border-transparent whitespace-nowrap">
+        <span>🕸️</span> 陣營與人物關係圖
+      </button>
+      <button type="button" onclick="switchTab('events')" id="btn-events" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2 border border-transparent whitespace-nowrap">
+        <span>📋</span> 關鍵事件檢索表
+      </button>
+      <button type="button" onclick="switchTab('pmi')" id="btn-pmi" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2 border border-transparent whitespace-nowrap">
+        <span>🧩</span> 特別討論：PMI 整合藍圖
+      </button>
+      <button type="button" onclick="switchTab('discussion')" id="btn-discussion" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2 border border-transparent whitespace-nowrap">
+        <span>🎓</span> 個案討論問題精析
+      </button>
+      <button type="button" onclick="switchTab('data')" id="btn-data" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:text-slate-900 transition flex items-center gap-2 border border-transparent whitespace-nowrap">
+        <span>📊</span> 產業數據與附表
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== TAB 1: 全景脈絡時間軸 ==================== -->
+    <div id="tab-timeline" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-3">
+            <span>📅 全球手機演進與明基併購西門子時間軸</span>
+            <span class="text-sm font-normal text-slate-500">（1847～2007 年關鍵里程碑）</span>
+          </h2>
+          <p class="text-base text-slate-600 mt-1">對照標竿 Sony Ericsson 虧損轉盈歷程，檢視明基與西門子各自發展與 2005 併購決策斷點。</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="timeline-filters">
+          <button type="button" onclick="filterTimeline('all', this)" class="timeline-f-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white border border-indigo-600 transition shadow-sm">全部事件 (10)</button>
+          <button type="button" onclick="filterTimeline('important', this)" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 transition">🔥 僅看關鍵轉折</button>
+          <button type="button" onclick="filterTimeline('stage1', this)" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">基礎奠定 (1847-2000)</button>
+          <button type="button" onclick="filterTimeline('stage2', this)" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">品牌與虧損 (2001-04)</button>
+          <button type="button" onclick="filterTimeline('stage3', this)" class="timeline-f-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">併購決局 (2005-07)</button>
+        </div>
+      </div>
+
+      <div class="relative pl-8 sm:pl-10 space-y-6 before:absolute before:left-4 sm:before:left-5 before:top-4 before:bottom-4 before:w-1 before:bg-slate-200" id="timeline-list">
+        
+        <div class="timeline-item relative" data-stage="stage1" data-important="false">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-teal-600 flex items-center justify-center text-xs text-teal-700 font-bold shadow-sm">1</div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:bg-slate-50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-sm font-bold text-teal-700 font-mono">1847 年</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 font-semibold">西門子創立</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Siemens 成立，奠定德國電機與工程師文化</h3>
+            <p class="text-base text-slate-700 mt-1 leading-relaxed">發展成遍佈全球 190 餘國、員工逾 46 萬人的工業巨擘，2005 會計年度 R&D 投資達 51.5 億歐元，重視嚴謹流程與共識決策。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item relative" data-stage="stage1" data-important="false">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-purple-600 flex items-center justify-center text-xs text-purple-700 font-bold shadow-sm">2</div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:bg-slate-50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-sm font-bold text-purple-700 font-mono">1984 年 12 月</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-purple-50 text-purple-800 border border-purple-200 font-semibold">明基起源</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">「明碁電腦」成立，隸屬宏碁集團共用 Acer 品牌</h3>
+            <p class="text-base text-slate-700 mt-1 leading-relaxed">由施振榮先生創立，以代工業務起家；1989 年赴馬來西亞檳城設廠，1993 年 9 月轉進中國蘇州設廠並帶動零組件供應鏈群聚效應。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item relative" data-stage="stage1" data-important="false">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-slate-400 flex items-center justify-center text-xs text-slate-600 font-bold shadow-sm">3</div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:bg-slate-50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-sm font-bold text-slate-600 font-mono">1994 ～ 2000 年</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">台灣手機代工崛起</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">BenQ、大霸、致福投入手機；廣達、仁寶等 NB 大廠跟進</h3>
+            <p class="text-base text-slate-700 mt-1 leading-relaxed">台灣手機產業以快速、靈活與低成本優勢切入 ODM/OEM 代工，佔整體出貨量達 85% 以上，自有品牌比重不及 15%。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item relative" data-stage="stage2" data-important="true">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-purple-600 flex items-center justify-center text-xs text-purple-700 font-bold shadow-sm">4</div>
+          <div class="bg-white border-2 border-purple-300 rounded-2xl p-6 shadow-sm hover:bg-slate-50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-purple-700 font-mono">2001 年 04 月 ～ 2002 年</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-extrabold text-xs">🔥 關鍵轉折</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full bg-purple-50 text-purple-800 border border-purple-200 font-semibold">品牌獨立</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">李焜耀宣布更換品牌，推出自有品牌「BenQ」</h3>
+            <p class="text-base text-slate-700 mt-1 leading-relaxed">因在中國市場打擊仿冒與新品上市皆需反覆取得宏碁授權，內部溝通成本高昂，遂於 2002 年更名為明基電通，以「享受快樂科技」為品牌核心。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item relative" data-stage="stage2" data-important="true">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-indigo-600 flex items-center justify-center text-xs text-indigo-700 font-bold shadow-sm">5</div>
+          <div class="bg-white border-2 border-indigo-300 rounded-2xl p-6 shadow-sm hover:bg-slate-50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-indigo-700 font-mono">2001 年 10 月 ～ 2003 年</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-extrabold text-xs">🔥 標竿對照</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">Sony Ericsson 整合陣痛</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Sony 與 Ericsson 50:50 合資成立 SEMC，連虧 7 季後靠 T610 逆轉</h3>
+            <p class="text-base text-slate-700 mt-1 leading-relaxed">初期人力與產品整合不順，累計虧損 4.31 億歐元，2003 年雙方母公司各增資 3 億美元續命。直至推出 T610 照相手機及 2005 年 Walkman W800i 才重返全球前四大。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item relative" data-stage="stage2" data-important="false">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-teal-500 flex items-center justify-center text-xs text-teal-600 font-bold shadow-sm">6</div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:bg-slate-50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-sm font-bold text-teal-700 font-mono">2003 年</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 font-semibold">西門子轉虧</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Siemens 手機部門營收約 49 億歐元，但開始出現虧損</h3>
+            <p class="text-base text-slate-700 mt-1 leading-relaxed">受彩色照相手機浪潮衝擊，西歐市佔下滑、平均單價（ASP）滑落至 110–120 美元為前五大最低；雖具備歐洲電信商（Vodafone、T-Mobile 等）通路關係，但開發週期長達一年嚴重落後。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item relative" data-stage="stage2" data-important="true">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-rose-500 flex items-center justify-center text-xs text-rose-600 font-bold shadow-sm">7</div>
+          <div class="bg-white border-2 border-rose-300 rounded-2xl p-6 shadow-sm hover:bg-slate-50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-rose-600 font-mono">2004 年</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-extrabold text-xs">🔥 關鍵轉折</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200 font-semibold">求售訊號與品牌躍升</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Siemens 虧損達 3.6 億歐元釋出求售；BenQ 獲選台灣國際品牌第 6 名</h3>
+            <p class="text-base text-slate-700 mt-1 leading-relaxed">歐美大廠自 2004 年中起徵收 GSM IPRs 專利權利金；Siemens 因德國工會與遣散成本高昂，放出求售風聲。同期 BenQ 總營收 51 億美元（手機佔 17% 約 8.7 億），品牌價值成長率 35% 居冠。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item relative" data-stage="stage3" data-important="true">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-purple-700 flex items-center justify-center text-xs text-purple-700 font-bold shadow-sm ring-4 ring-purple-100">8</div>
+          <div class="bg-purple-50/60 border-2 border-purple-400 rounded-2xl p-6 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-purple-800 font-mono">2005 年 01 月</span>
+                <span class="px-3 py-1 rounded-full bg-purple-700 text-white font-black text-xs shadow-sm">🔥 決策斷點：Take It or Leave It?</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full bg-white text-purple-800 border border-purple-300 font-bold">跨國併購評估</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">李焜耀首訪德國西門子，靠歐洲盃足球贊助影片打進前三名候選</h3>
+            <p class="text-base text-slate-800 mt-1 leading-relaxed">明基與 Motorola、NEC、LG、Bird、ZTE 等對手競逐。李焜耀提出三大任務：整合全球團隊、吸納專利與搶攻 3G、以過渡品牌「BenQ-Siemens」重新定位，目標 2006 年損益兩平。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item relative" data-stage="stage3" data-important="false">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-slate-400 flex items-center justify-center text-xs text-slate-600 font-bold shadow-sm">9</div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:bg-slate-50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="text-sm font-bold text-slate-600 font-mono">2005 年上半年</span>
+              <span class="text-xs px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">ODM 困境加劇</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">台灣手機代工毛利驟降，明基研發人才流失且原客戶離去</h3>
+            <p class="text-base text-slate-700 mt-1 leading-relaxed">台灣手機 ASP 由 2003 年 78.8 美元滑落至 54 美元；明基腹背受敵，出貨規模萎縮，光寶則宣布退出手機代工，強化李焜耀以併購加速國際品牌布局的決心。</p>
+          </div>
+        </div>
+
+        <div class="timeline-item relative" data-stage="stage3" data-important="true">
+          <div class="absolute -left-8 sm:-left-10 top-2 w-8 h-8 rounded-full bg-white border-2 border-slate-800 flex items-center justify-center text-xs text-slate-800 font-bold shadow-sm">10</div>
+          <div class="bg-white border-2 border-slate-300 rounded-2xl p-6 shadow-sm hover:bg-slate-50 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-slate-800 font-mono">2007 年 06 月 29 日</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-white font-extrabold text-xs">iDay 產業劇變</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">智慧型手機革命</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Apple iPhone 開賣 7 天熱銷百萬支，徹底改寫手機產業遊戲規則</h3>
+            <p class="text-base text-slate-700 mt-1 leading-relaxed">觸控螢幕結合音樂與網路，宣告數據內容與生態系成為主角，傳統手機製造商面臨前所未有的轉型衝擊。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: 陣營與人物關係圖 ==================== -->
+    <div id="tab-ecosystem" class="hidden space-y-8">
+      <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">🕸️ 陣營結構、關鍵人物與產業生態網絡</h2>
+          <p class="text-base text-slate-600 mt-1">點選下方篩選按鈕或任意角色卡片，檢視雙方高層管理團隊、外部觀察者與產業競爭格局。</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-sm">
+          <button type="button" onclick="setRelationMode('all', this)" class="rel-filter-btn active px-4 py-2 rounded-xl font-semibold bg-indigo-600 text-white border border-indigo-600 shadow-sm transition">全景網絡</button>
+          <button type="button" onclick="setRelationMode('benq', this)" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">明基陣營</button>
+          <button type="button" onclick="setRelationMode('siemens', this)" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">西門子與歐洲生態</button>
+          <button type="button" onclick="setRelationMode('semc', this)" class="rel-filter-btn px-4 py-2 rounded-xl font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">對照標竿與外部觀點</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- BenQ Camp -->
+        <div class="bg-purple-50/40 border-2 border-purple-200 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-purple-200 pb-3">
+            <h3 class="font-extrabold text-purple-950 text-lg">明基電通陣營 (BenQ)</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-purple-100 text-purple-800 font-bold">彈性靈活 · ODM 起家</span>
+          </div>
+
+          <div onclick="showPersonDetail('ky_lee')" class="node-card cursor-pointer bg-white border border-purple-200 rounded-xl p-4 shadow-sm hover:shadow-md transition" data-roles="all,benq">
+            <h4 class="font-bold text-slate-900">李焜耀 (K.Y. Lee)</h4>
+            <p class="text-xs text-purple-700 font-semibold mt-0.5">明基電通董事長暨執行長</p>
+            <p class="text-sm text-slate-600 mt-2">力主自創品牌 BenQ 與延伸微笑曲線兩端，認為單純代工無法逃脫微利化。親自拜訪西門子並以歐洲盃足球贊助影片展現品牌決心。</p>
+          </div>
+
+          <div onclick="showPersonDetail('lee_sh')" class="node-card cursor-pointer bg-white border border-purple-200 rounded-xl p-4 shadow-sm hover:shadow-md transition" data-roles="all,benq">
+            <h4 class="font-bold text-slate-900">李錫華</h4>
+            <p class="text-xs text-purple-700 font-semibold mt-0.5">明基電通總經理</p>
+            <p class="text-sm text-slate-600 mt-2">負責評估整合後綜效：制度鬆綁加速新品上市彌補半數虧損，另半數仰賴明基低 10% 之製造成本與零件議價優勢。</p>
+          </div>
+
+          <div onclick="showPersonDetail('stan_shih')" class="node-card cursor-pointer bg-white border border-slate-200 rounded-xl p-4 shadow-sm hover:shadow-md transition" data-roles="all,benq">
+            <h4 class="font-bold text-slate-900">施振榮 (Stan Shih)</h4>
+            <p class="text-xs text-slate-600 font-semibold mt-0.5">宏碁集團創辦人｜微笑曲線提出者</p>
+            <p class="text-sm text-slate-600 mt-2">1984 年創立明碁電腦；其微笑曲線理論成為明基發展零組件（友達）與自有品牌（BenQ）的指導原則。</p>
+          </div>
+        </div>
+
+        <!-- Siemens Camp -->
+        <div class="bg-teal-50/40 border-2 border-teal-200 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-teal-200 pb-3">
+            <h3 class="font-extrabold text-teal-950 text-lg">西門子與歐洲生態</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-bold">嚴謹流程 · 虧損出售</span>
+          </div>
+
+          <div onclick="showPersonDetail('siemens_hq')" class="node-card cursor-pointer bg-white border border-teal-200 rounded-xl p-4 shadow-sm hover:shadow-md transition" data-roles="all,siemens">
+            <h4 class="font-bold text-slate-900">Siemens 手機部門 (逾 6,000 人)</h4>
+            <p class="text-xs text-teal-700 font-semibold mt-0.5">德國 5-6 成 · 中國 3 成 · 巴西</p>
+            <p class="text-sm text-slate-600 mt-2">握有 TD-SCDMA/GSM 專利與歐洲電信關係，但決策冗長、新品開發需 1 年且 2004 虧損 3.6 億歐元，強大工會使裁員困難。</p>
+          </div>
+
+          <div onclick="showPersonDetail('carriers')" class="node-card cursor-pointer bg-white border border-teal-200 rounded-xl p-4 shadow-sm hover:shadow-md transition" data-roles="all,siemens">
+            <h4 class="font-bold text-slate-900">歐洲電信營運商 (Carriers)</h4>
+            <p class="text-xs text-teal-700 font-semibold mt-0.5">Vodafone / T-Mobile / Orange / O2</p>
+            <p class="text-sm text-slate-600 mt-2">主導歐洲手機客製化與通路規格，是台灣廠商難以獨立切入、也是明基渴望透過西門子取得的關鍵資產。</p>
+          </div>
+
+          <div onclick="showPersonDetail('union')" class="node-card cursor-pointer bg-white border border-rose-200 rounded-xl p-4 shadow-sm hover:shadow-md transition" data-roles="all,siemens">
+            <h4 class="font-bold text-slate-900">德國政府與工會組織</h4>
+            <p class="text-xs text-rose-700 font-semibold mt-0.5">高勞動法規壁壘與社會責任</p>
+            <p class="text-sm text-slate-600 mt-2">限制西門子自行縮編與明基接手後的裁員彈性，若進行重組將面臨冗長談判與龐大遣散費用。</p>
+          </div>
+        </div>
+
+        <!-- Benchmark & Observers -->
+        <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h3 class="font-extrabold text-slate-900 text-lg">標竿對照與外部觀察</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-200 text-slate-800 font-bold">產業警示燈</span>
+          </div>
+
+          <div onclick="showPersonDetail('semc')" class="node-card cursor-pointer bg-white border border-indigo-200 rounded-xl p-4 shadow-sm hover:shadow-md transition" data-roles="all,semc">
+            <h4 class="font-bold text-slate-900">葉順發 (Sony Ericsson 台灣總經理)</h4>
+            <p class="text-xs text-indigo-700 font-semibold mt-0.5">合資標竿見證者</p>
+            <p class="text-sm text-slate-600 mt-2">回憶 SEMC 合併初期連虧 7 季、市佔下滑，消費者對新品牌存疑，印證跨國整合的時間與財務成本遠超母公司預期。</p>
+          </div>
+
+          <div onclick="showPersonDetail('investor')" class="node-card cursor-pointer bg-white border border-amber-200 rounded-xl p-4 shadow-sm hover:shadow-md transition" data-roles="all,semc">
+            <h4 class="font-bold text-slate-900">機構投資者 (外部警示)</h4>
+            <p class="text-xs text-amber-700 font-semibold mt-0.5">點出友達與西門子之本質差異</p>
+            <p class="text-sm text-slate-600 mt-2">警告面板是「工業品」靠規模致勝，但手機是「消費品」講求速度與相容性，西門子全自製體系與明基模式極難在一年內接軌。</p>
+          </div>
+
+          <div onclick="showPersonDetail('peers')" class="node-card cursor-pointer bg-white border border-slate-200 rounded-xl p-4 shadow-sm transition" data-roles="all,semc">
+            <h4 class="font-bold text-slate-900">許勝雄 (金仁寶) & 季鵬元 (阿爾卡特)</h4>
+            <p class="text-xs text-slate-600 font-semibold mt-0.5">台灣產業領袖與設備商觀點</p>
+            <p class="text-sm text-slate-600 mt-2">分別點出手機產業走向「大者恆大（規模經濟）」以及未來趨勢將由電信營運商主導「客製化」。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Person Inspector -->
+      <div id="person-inspector" class="p-6 rounded-2xl bg-indigo-50/70 border-2 border-indigo-200 transition-all">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-indigo-200 pb-3 mb-3">
+          <div class="flex items-center gap-3">
+            <span id="insp-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-600 text-white">互動檔案</span>
+            <h4 id="insp-name" class="text-xl font-bold text-slate-900">請點選上方任意角色卡片</h4>
+          </div>
+          <span id="insp-role" class="text-sm font-semibold text-indigo-800">檢視角色立場與對併購決策的影響</span>
+        </div>
+        <p id="insp-desc" class="text-base text-slate-700 leading-relaxed">本關係圖完整呈現明基與西門子雙方高層、歐洲電信與工會生態，以及對照標竿 Sony Ericsson 與機構投資人的警示觀點。</p>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: 關鍵事件檢索表 ==================== -->
+    <div id="tab-events" class="hidden space-y-6">
+      <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="relative flex-1">
+          <input type="text" id="event-search" oninput="searchEvents()" placeholder="搜尋事件（如：BenQ、3.6億、T610、專利、工會、iPhone...）" class="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-4 py-3 text-base text-slate-900 focus:outline-none focus:border-indigo-600">
+          <span class="absolute left-3.5 top-3.5 text-slate-400">🔍</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap text-sm">
+          <button type="button" onclick="filterEventTag('all', this)" class="ev-tag-btn active px-4 py-2 rounded-lg font-semibold bg-indigo-600 text-white border border-indigo-600 transition">全部</button>
+          <button type="button" onclick="filterEventTag('品牌策略', this)" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">品牌策略</button>
+          <button type="button" onclick="filterEventTag('標竿對照', this)" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">標竿對照</button>
+          <button type="button" onclick="filterEventTag('併購整合', this)" class="ev-tag-btn px-4 py-2 rounded-lg font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">併購整合</button>
+        </div>
+      </div>
+
+      <div class="table-scroll-container rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <table class="w-full text-left text-sm sm:text-base text-slate-800 border-collapse">
+          <thead class="sticky-thead text-slate-700 font-mono text-sm">
+            <tr>
+              <th class="py-4 px-4 w-28">時間點</th>
+              <th class="py-4 px-4 w-52">事件名稱</th>
+              <th class="py-4 px-4 w-44">關鍵主體</th>
+              <th class="py-4 px-5 min-w-[260px]">事件說明與關鍵數據</th>
+              <th class="py-4 px-4 w-28 text-center">屬性標籤</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200" id="event-table-body">
+            <tr class="hover:bg-slate-50" data-tag="品牌策略">
+              <td class="py-4 px-4 font-mono font-bold text-purple-700">1984.12</td>
+              <td class="py-4 px-4 font-bold">明碁電腦成立</td>
+              <td class="py-4 px-4 text-slate-600">施振榮、宏碁集團</td>
+              <td class="py-4 px-5 text-slate-700">以代工起家，共用 Acer 品牌；1993 年赴蘇州設廠帶動零組件群聚。</td>
+              <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-semibold border border-purple-200">品牌策略</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50" data-tag="品牌策略">
+              <td class="py-4 px-4 font-mono font-bold text-purple-700">2001-2002</td>
+              <td class="py-4 px-4 font-bold">更名自創 BenQ 品牌</td>
+              <td class="py-4 px-4 text-slate-600">李焜耀、明基電通</td>
+              <td class="py-4 px-5 text-slate-700">擺脫共用 Acer 品牌之授權溝通成本，以「享受快樂科技」正式推出自有品牌 BenQ。</td>
+              <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-semibold border border-purple-200">品牌策略</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50" data-tag="標竿對照">
+              <td class="py-4 px-4 font-mono font-bold text-indigo-700">2001.10</td>
+              <td class="py-4 px-4 font-bold">Sony Ericsson 合資成立</td>
+              <td class="py-4 px-4 text-slate-600">Sony、Ericsson</td>
+              <td class="py-4 px-5 text-slate-700">50:50 合資 5 億美元設總部於倫敦；連虧 7 季總計虧損 4.31 億歐元，2003 增資 6 億美元。</td>
+              <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-semibold border border-indigo-200">標竿對照</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50" data-tag="併購整合">
+              <td class="py-4 px-4 font-mono font-bold text-teal-700">2003-2004</td>
+              <td class="py-4 px-4 font-bold">西門子手機部門巨額虧損</td>
+              <td class="py-4 px-4 text-slate-600">Siemens 手機部門</td>
+              <td class="py-4 px-5 text-slate-700">2003 年營收 49 億歐元但開始虧損；2004 年營業虧損擴大至 3.6 億歐元，ASP 僅 110–120 美元。</td>
+              <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-semibold border border-teal-200">併購整合</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50" data-tag="標竿對照">
+              <td class="py-4 px-4 font-mono font-bold text-indigo-700">2003-2005</td>
+              <td class="py-4 px-4 font-bold">SEMC 推出 T610 與 W800i</td>
+              <td class="py-4 px-4 text-slate-600">SEMC、葉順發</td>
+              <td class="py-4 px-5 text-slate-700">切入照相與 Walkman 音樂手機，成功扭虧為盈，2006 年居全球第四大手機品牌。</td>
+              <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-semibold border border-indigo-200">標竿對照</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50" data-tag="併購整合">
+              <td class="py-4 px-4 font-mono font-bold text-rose-700">2004 中</td>
+              <td class="py-4 px-4 font-bold">歐美大廠徵收 GSM 專利金</td>
+              <td class="py-4 px-4 text-slate-600">Nokia、Motorola、Ericsson</td>
+              <td class="py-4 px-5 text-slate-700">開始向亞洲自有品牌廠商收取高額 GSM IPRs 權利金，拉高台灣業者品牌化門檻。</td>
+              <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 text-xs font-semibold border border-teal-200">併購整合</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50" data-tag="併購整合">
+              <td class="py-4 px-4 font-mono font-bold text-purple-700">2005.01</td>
+              <td class="py-4 px-4 font-bold">明基首訪西門子洽談併購</td>
+              <td class="py-4 px-4 text-slate-600">李焜耀、Siemens 高層</td>
+              <td class="py-4 px-5 text-slate-700">簡報加入歐洲盃足球贊助影片展現品牌熱忱，打進前三名候選名單，預計 2006 年損益兩平。</td>
+              <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-semibold border border-rose-200">併購整合</span></td>
+            </tr>
+            <tr class="hover:bg-slate-50" data-tag="品牌策略">
+              <td class="py-4 px-4 font-mono font-bold text-slate-700">2007.06.29</td>
+              <td class="py-4 px-4 font-bold">Apple iPhone 上市衝擊</td>
+              <td class="py-4 px-4 text-slate-600">Apple</td>
+              <td class="py-4 px-5 text-slate-700">開賣 7 天銷售百萬支，推動手機從硬體走向「觸控+內容服務」生態系競爭。</td>
+              <td class="py-4 px-4 text-center"><span class="px-2.5 py-1 rounded-full bg-purple-50 text-purple-800 text-xs font-semibold border border-purple-200">品牌策略</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 4: 特別討論 PMI 整合藍圖 ==================== -->
+    <div id="tab-pmi" class="hidden space-y-8">
+      <div class="bg-indigo-50/70 p-6 rounded-2xl border-2 border-indigo-200">
+        <span class="text-xs font-mono font-bold text-indigo-700 uppercase tracking-wider">特別討論題目一</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">How to plan and implement post-merger integration (PMI)?</h2>
+        <p class="text-base text-slate-700 mt-2 leading-relaxed">
+          明基與西門子手機部門的結合屬於<strong>「小吃大」＋「跨文化」＋「消費電子快速迭代」</strong>的高難度併購。借鏡標竿 Sony Ericsson 歷經 7 季虧損、4.31 億歐元失血才轉盈的教訓，PMI 規劃必須遵循以下四大執行支柱與時程：
+        </p>
+      </div>
+
+      <!-- PMI 4 Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900">1. 策略與治理對齊（Day 1 – Day 30）</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-purple-100 text-purple-800 font-bold">決策權釐清</span>
+          </div>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside leading-relaxed">
+            <li><strong>設立專責整合辦公室（IMO）：</strong>由雙方高層共同組成，但必須明確賦予單一最終決策權（避免雙頭馬車或過度追求共識而拖延時程）。</li>
+            <li><strong>保留緩衝資金：</strong>對照 SEMC 2003 年再增資 6 億美元的案例，財務規劃必須預留 <strong>12～18 個月的營運虧損與轉型現金緩衝</strong>，切忌過度樂觀預期 1 年內即可損益兩平。</li>
+            <li><strong>獨立核心品牌與通路授權：</strong>立即確認過渡品牌「BenQ-Siemens」的使用年限、行銷資源與未來轉移至純「BenQ」的階段 KPI。</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900">2. 研發平台與產品線整合（Day 30 – Day 180）</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-teal-100 text-teal-800 font-bold">縮短上市時間</span>
+          </div>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside leading-relaxed">
+            <li><strong>終結孤島式專屬設計：</strong>淘汰西門子過往從基本元件皆專屬設計、耗時 1 年的流程，導入類似 Nokia 的「單一平台多元裝置」模組化架構，目標將開發週期壓縮至 <strong>6 個月內</strong>。</li>
+            <li><strong>清晰地理分工：</strong>德國團隊負責 3G/TD-SCDMA 專利、通訊協定與歐洲電信商（Vodafone/T-Mobile）規格對接；台灣/蘇州團隊主導消費性外觀設計、軟硬體快速迭代與成本優化。</li>
+            <li><strong>產品線精兵化：</strong>避免盲目機海戰術，集中火力打造 1–2 款明星機型（借鏡 SEMC 的 T610 與 W800i 模式）搶攻中高階市場。</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900">3. 文化融合與德籍員工/工會管理</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-bold">最大隱性風險</span>
+          </div>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside leading-relaxed">
+            <li><strong>融合「嚴謹流程」與「快速彈性」：</strong>保留德國工匠對品質與可靠度的標準（避免機型有 Bug 即上市），但大幅簡化層層簽核流程，落實台灣「看到方向先動起來」的執行速度。</li>
+            <li><strong>前置工會溝通與法定談判：</strong>德國超過半數員工受強大工會保護，重組與產能移轉必須提早納入法務與勞資代表協商，明確計算潛在遣散費與社會成本。</li>
+            <li><strong>關鍵人才留任計畫（Retention）：</strong>提供雙軌激勵方案留住西門子平均年資 10 年的國際化研發與電信客戶經理，防止「併購後核心大腦集體離職」。</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-extrabold text-slate-900">4. 供應鏈整併與採購綜效（Day 90 – Year 1）</h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold">兌現 10% 成本優勢</span>
+          </div>
+          <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside leading-relaxed">
+            <li><strong>集中採購（Centralized Procurement）：</strong>整合明基蘇州群聚零組件供應商與西門子全球採購合約，對關鍵 IC、面板與被動元件重新議價。</li>
+            <li><strong>製造據點漸進優化：</strong>在符合德國當地勞動合約前提下，將低複雜度與成熟機種逐步移轉至中國大陸與亞洲高效能產線，德國廠專注高階研發驗證與客製化試產。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PMI 3-Phase Roadmap Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="bg-slate-100 px-6 py-4 border-b border-slate-200">
+          <h3 class="font-bold text-slate-900 text-lg">PMI 三階段實施路徑圖（100 天至 24 個月）</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-700">
+            <thead class="bg-slate-50 border-b border-slate-200 font-bold text-slate-900">
+              <tr>
+                <th class="py-3 px-5 w-40">階段</th>
+                <th class="py-3 px-5">核心目標</th>
+                <th class="py-3 px-5">關鍵行動項目</th>
+                <th class="py-3 px-5 w-48">檢核指標 (KPI)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-4 px-5 font-bold text-purple-800">第一階段：穩定陣腳<br><span class="text-xs font-normal text-slate-500">Day 1 – Day 100</span></td>
+                <td class="py-4 px-5">止血、安撫人心、確保交接不斷鏈</td>
+                <td class="py-4 px-5">成立 IMO、簽署留任計畫、向歐洲電信商高層逐一拜會背書、凍結非核心低毛利專案</td>
+                <td class="py-4 px-5">核心研發留存率 &gt;90%、現有電信客戶無流失</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-bold text-indigo-800">第二階段：結構重整<br><span class="text-xs font-normal text-slate-500">Month 4 – Month 12</span></td>
+                <td class="py-4 px-5">平台統一、集中採購、重塑研發速度</td>
+                <td class="py-4 px-5">導入模組化平台、整合蘇州與歐洲採購談判、推出融合東方設計與德國品質的首款旗艦機</td>
+                <td class="py-4 px-5">BOM 成本下降 8-10%、開發週期縮短至 6-8 個月</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-bold text-teal-800">第三階段：品牌轉換<br><span class="text-xs font-normal text-slate-500">Year 1 – Year 2</span></td>
+                <td class="py-4 px-5">價值躍升、損益兩平、過渡品牌收斂</td>
+                <td class="py-4 px-5">評估亞洲與歐洲市佔率、強化 BenQ-Siemens 至純 BenQ 之品牌資產移轉</td>
+                <td class="py-4 px-5">ASP 提升至 $130+、營業利益轉正</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 5: 個案討論問題精析 ==================== -->
+    <div id="tab-discussion" class="hidden space-y-6">
+      <!-- Question 1 -->
+      <div class="bg-white border-2 border-purple-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-start gap-3">
+          <span class="px-3 py-1 rounded-lg bg-purple-700 text-white font-bold text-sm shrink-0">問題 1</span>
+          <h3 class="text-xl font-extrabold text-slate-900">若您是明基電通的執行長，請問您是否贊成購併西門子行動通訊部門？理由為何？</h3>
+        </div>
+        
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-slate-800 text-base leading-relaxed">
+          <strong>決策立場：有條件反對立即全盤購併（建議改採「策略合資」或「僅收購 IP 與歐洲通路／嚴格設定風險停損」）；若就原案直接全資吞併逾 6,000 人虧損部門，風險過高。</strong>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+          <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-5 space-y-2">
+            <h4 class="font-bold text-emerald-900 text-base">✅ 支持併購的核心理由（戰略價值）</h4>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside leading-relaxed">
+              <li><strong>快速跨越品牌與規模門檻：</strong>西門子年銷 5,000 萬支手機，搭配歐洲電信商（Vodafone、T-Mobile 等）的深厚關係，能瞬間解決 BenQ 知名度侷限亞洲的痛點。</li>
+              <li><strong>取得關鍵 3G 專利護城河：</strong>歐美大廠自 2004 年起向亞洲收取 GSM IPRs 權利金，西門子擁有 GSM/GPRS 與中國 TD-SCDMA 專利，可大幅降低權利金成本。</li>
+              <li><strong>低價取得國際化人才與過渡品牌：</strong>可藉由「BenQ-Siemens」重塑品牌定位，並吸納西門子國際行銷經驗。</li>
+            </ul>
+          </div>
+
+          <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-5 space-y-2">
+            <h4 class="font-bold text-rose-900 text-base">❌ 反對直接併購的核心理由（致命風險）</h4>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside leading-relaxed">
+              <li><strong>「小吃大」且虧損黑洞難以承受：</strong>西門子手機營收 49 億歐元大於明基全集團（新台幣 1,477 億元），2004 年虧損高達 3.6 億歐元。對照 SEMC 背後有兩大巨頭仍增資 6 億美元，明基恐遭拖垮。</li>
+              <li><strong>德國工會與勞動法規極度僵化：</strong>部門逾 6,000 人中有 5-6 成在德國，裁員與重組面臨極高遣散費與冗長談判。</li>
+              <li><strong>產業本質與文化鴻溝：</strong>如機構投資者警示，面板（友達）是工業品靠規模，手機是消費品靠速度；西門子工程師導向的慢節奏（開發期 1 年）與明基難以在短期融合。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="bg-white border-2 border-indigo-200 rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-start gap-3">
+          <span class="px-3 py-1 rounded-lg bg-indigo-700 text-white font-bold text-sm shrink-0">問題 2</span>
+          <h3 class="text-xl font-extrabold text-slate-900">請問您是否贊成擅長於專業代工的台灣廠商，轉型為經營自有品牌的經營策略？若答案是肯定的，請提出應注意的相關經營作為之建議。</h3>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-slate-800 text-base leading-relaxed">
+          <strong>決策立場：肯定贊成（但應視企業規模與核心能力採「漸進式轉型」或「區隔利基切入」，而非盲目與巨頭正面消耗）。</strong><br>
+          理由：台灣手機代工 ASP 自 2003 年 78.8 美元驟降至 54 美元、毛利率逐季下滑（如華寶由 20.1% 降至 10.1%），加上中國大陸廠商在聯發科等方案加持下快速崛起，純代工終將面臨微利化宿命；唯有向微笑曲線兩端（技術專利與品牌服務）延伸，才能掌握長期定價權與價值主導性。
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <h4 class="font-bold text-slate-900 text-base">應注意的相關經營作為建議：</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="font-bold text-indigo-800 mb-1">1. 品牌與代工嚴格區隔</div>
+              <p class="text-sm text-slate-600 leading-relaxed">品牌大廠極度忌憚代工廠成為潛在對手（如明基即面臨原代工客戶流失）。建議採取「獨立子公司運作」或「組織與財務防火牆」，避免兩頭落空。</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="font-bold text-indigo-800 mb-1">2. 補強智財專利 (IP) 實力</div>
+              <p class="text-sm text-slate-600 leading-relaxed">自有品牌無法再倚賴代工客戶的專利保護傘，必須提早編列高額專利權利金預備款，並持續投資核心通訊技術與差異化專利。</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="font-bold text-indigo-800 mb-1">3. 投資消費品行銷與通路人才</div>
+              <p class="text-sm text-slate-600 leading-relaxed">ODM 思維重成本與製造，OBM 思維重「人本體驗與美學」。需網羅具備國際行銷、Promo 操作及大型電信通路談判經驗的專才。</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="font-bold text-indigo-800 mb-1">4. 聚焦利基市場與精兵策略</div>
+              <p class="text-sm text-slate-600 leading-relaxed">切忌初期即全面鋪貨打機海戰術。應仿效 LG 精兵策略或 Samsung 鎖定中高階差異化，先在特定區域或族群建立品牌忠誠度。</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="font-bold text-indigo-800 mb-1">5. 貼近系統商與客製化服務</div>
+              <p class="text-sm text-slate-600 leading-relaxed">學習日韓大廠，從研發端即強化與電信營運商的基地台互通性測試、軟體客製化與售後服務能量。</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <div class="font-bold text-indigo-800 mb-1">6. 穩健財務與風險緩衝</div>
+              <p class="text-sm text-slate-600 leading-relaxed">自有品牌需承擔長期的庫存跌價與行銷費用投入，應保持充沛現金流並設定清晰的階段停損機制。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 6: 產業數據與附表 ==================== -->
+    <div id="tab-data" class="hidden space-y-8">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-extrabold text-slate-900">Exhibit 4：2005 年全球前五大手機廠商出貨量及市佔率（單位：百萬支）</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-sm text-slate-700">
+            <thead class="bg-slate-100 font-bold text-slate-800">
+              <tr>
+                <th class="py-3 px-4">排名</th>
+                <th class="py-3 px-4">廠商</th>
+                <th class="py-3 px-4 text-right">2005 出貨量</th>
+                <th class="py-3 px-4 text-right">2005 市佔率</th>
+                <th class="py-3 px-4 text-right">2004 出貨量</th>
+                <th class="py-3 px-4 text-right">2004 市佔率</th>
+                <th class="py-3 px-4 text-right">年成長率</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 font-mono">
+              <tr><td class="py-2.5 px-4">1</td><td class="py-2.5 px-4 font-sans font-bold">Nokia</td><td class="text-right px-4">264.9</td><td class="text-right px-4 font-bold text-indigo-700">32.1%</td><td class="text-right px-4">207.6</td><td class="text-right px-4">29.4%</td><td class="text-right px-4 text-emerald-700">27.6%</td></tr>
+              <tr><td class="py-2.5 px-4">2</td><td class="py-2.5 px-4 font-sans font-bold">Motorola</td><td class="text-right px-4">145.9</td><td class="text-right px-4">17.7%</td><td class="text-right px-4">104.5</td><td class="text-right px-4">14.8%</td><td class="text-right px-4 text-emerald-700 font-bold">39.7%</td></tr>
+              <tr><td class="py-2.5 px-4">3</td><td class="py-2.5 px-4 font-sans font-bold">Samsung</td><td class="text-right px-4">102.9</td><td class="text-right px-4">12.5%</td><td class="text-right px-4">86.5</td><td class="text-right px-4">12.2%</td><td class="text-right px-4 text-emerald-700">19.0%</td></tr>
+              <tr><td class="py-2.5 px-4">4</td><td class="py-2.5 px-4 font-sans font-bold">LG Electronics</td><td class="text-right px-4">55.0</td><td class="text-right px-4">6.7%</td><td class="text-right px-4">44.4</td><td class="text-right px-4">6.3%</td><td class="text-right px-4 text-emerald-700">23.8%</td></tr>
+              <tr><td class="py-2.5 px-4">5</td><td class="py-2.5 px-4 font-sans font-bold">Sony Ericsson</td><td class="text-right px-4">51.2</td><td class="text-right px-4">6.2%</td><td class="text-right px-4">42.5</td><td class="text-right px-4">6.0%</td><td class="text-right px-4 text-emerald-700">20.4%</td></tr>
+              <tr class="bg-slate-50"><td class="py-2.5 px-4">-</td><td class="py-2.5 px-4 font-sans">Others</td><td class="text-right px-4">205.6</td><td class="text-right px-4">24.9%</td><td class="text-right px-4">221.8</td><td class="text-right px-4">31.4%</td><td class="text-right px-4 text-rose-700">-7.3%</td></tr>
+              <tr class="bg-indigo-50 font-bold"><td class="py-2.5 px-4">-</td><td class="py-2.5 px-4 font-sans">Total</td><td class="text-right px-4">825.5</td><td class="text-right px-4">100.0%</td><td class="text-right px-4">707.3</td><td class="text-right px-4">100.0%</td><td class="text-right px-4 text-indigo-800">16.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-500">資料來源：IDC Worldwide Quarterly Mobile Phone Tracker, 1/26/2006。</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-slate-900">Exhibit 3：3G 系統規格區域與支持陣營</h3>
+          <div class="space-y-2 text-sm text-slate-700">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>WCDMA：</strong>以歐洲 GSM 廠商與日本為主（易利信、阿爾卡特、諾基亞、朗訊、NTT、富士通）。</div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>CDMA2000：</strong>由美國 Qualcomm 提出，摩托羅拉、朗訊、韓國三星參與並主導。</div>
+            <div class="p-3 bg-teal-50 rounded-xl border border-teal-200"><strong>TD-SCDMA：</strong>中國獨自制定之 3G 標準，獲德國西門子、中興、華為等支持組成聯盟。</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+          <h3 class="text-lg font-extrabold text-slate-900">Exhibit 6：台灣手機經營型態與代表廠商</h3>
+          <div class="space-y-2 text-sm text-slate-700">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>OEM（代工製造）：</strong>低階為主，鴻海、廣達等；40 美元機種量產約 500 萬台，65 美元約 100–200 萬台。</div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200"><strong>ODM（設計代工）：</strong>中階多功能，華冠、華寶、奇美、明碁、宏達、仁寶。</div>
+            <div class="p-3 bg-purple-50 rounded-xl border border-purple-200"><strong>OBM（自有品牌）：</strong>亞太為主（至少百萬台規模），英華達、神達、明碁、大霸、華碩。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-5 mt-10 text-center text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>國立政治大學企業管理學系｜BenQ-Siemens (A): Another Sony-Ericsson? (NCCU-BA-KFH0011-02)</span>
+      <span class="text-xs text-slate-400">作者：黃國峯教授、虞邦祥</span>
+    </div>
+  </footer>
+
+  <script>
+    const personData = {
+      ky_lee: {
+        name: "李焜耀 (K.Y. Lee)",
+        badge: "明基電通董事長暨執行長",
+        role: "併購主導決策者 · 品牌熱情派",
+        desc: "2001 年推動明基脫離 Acer 品牌，以「享受快樂科技」推出 BenQ。深感台灣代工微利化與自有品牌海外擴張緩慢，遂親自出馬拜訪西門子，並以歐洲盃足球贊助影片展現經營品牌的誠意。"
+      },
+      lee_sh: {
+        name: "李錫華",
+        badge: "明基電通總經理",
+        role: "財務與成本綜效評估者",
+        desc: "評估只要鬆綁西門子冗長審批流程，提高上市速度與單價即可彌補半數虧損；另半數虧損可仰賴明基比西門子低 10% 的製造成本與大量採購零件議價優勢填補。"
+      },
+      stan_shih: {
+        name: "施振榮 (Stan Shih)",
+        badge: "宏碁集團創辦人",
+        role: "微笑曲線理論提出者",
+        desc: "1984 年創立明碁電腦。其提出的微笑曲線理論引導明基友達集團形成「友達光電（左端零組件與製造）」＋「明基電通（右端品牌與服務）」的雙軌布局。"
+      },
+      siemens_hq: {
+        name: "Siemens 手機部門",
+        badge: "逾 6,000 名員工 · 虧損 3.6 億歐元",
+        role: "被併購標的 · 歐洲工程文化",
+        desc: "具備 GSM/TD-SCDMA 專利與歐洲一線電信關係，但受限於德國工匠與共識決策文化，新品開發長達 1 年（競爭者僅 3–6 個月），2003 年開始虧損，2004 年虧損擴大至 3.6 億歐元。"
+      },
+      carriers: {
+        name: "歐洲電信營運商",
+        badge: "Vodafone / T-Mobile / Orange / O2",
+        role: "掌握終端客製化與通路主導權",
+        desc: "在歐洲市場主導手機規格、行銷補貼與銷售通路，台灣代工廠商平時難以直接接觸，是明基渴望透過併購西門子取得的關鍵渠道資產。"
+      },
+      union: {
+        name: "德國政府與工會組織",
+        badge: "強大勞資保護壁壘",
+        role: "併購後整合的最大阻力之一",
+        desc: "西門子逾六成手機員工位於德國，強大工會與法規使西門子無法自行大幅裁員，亦限制了明基接手後的產能調整與成本縮減彈性。"
+      },
+      semc: {
+        name: "葉順發 (Sony Ericsson 台灣總經理)",
+        badge: "標竿對照見證者",
+        role: "SEMC 整合初期陣痛親歷者",
+        desc: "指出合併初期消費者對新品牌存疑，首款手機推出緩慢，導致業績與市佔直直落，連續虧損 7 季（4.31 億歐元），直到 T610 與 W800i 問世才逆轉勝。"
+      },
+      investor: {
+        name: "機構投資者",
+        badge: "外部冷靜警示觀點",
+        role: "質疑跨國消費品併購難度",
+        desc: "明言「友達跟西門子不可同日而語」，面板屬工業品規模越大越好，手機屬消費品要求極快換代且零 Bug；明基與西門子製造體系迥異，至少一年以上都難以完全接軌。"
+      },
+      peers: {
+        name: "許勝雄 & 季鵬元",
+        badge: "產業領袖觀點",
+        role: "金仁寶董事長 / 阿爾卡特台灣區總裁",
+        desc: "許勝雄指出手機產業走向「大者恆大」，規模決定競爭力；季鵬元則強調未來趨勢是「客製化」，且將由電信系統業者主導。"
+      }
+    };
+
+    function showPersonDetail(key) {
+      const data = personData[key];
+      if (!data) return;
+      document.getElementById('insp-name').innerText = data.name;
+      document.getElementById('insp-badge').innerText = data.badge;
+      document.getElementById('insp-role').innerText = data.role;
+      document.getElementById('insp-desc').innerText = data.desc;
+
+      const inspector = document.getElementById('person-inspector');
+      inspector.classList.remove('bg-indigo-50/70', 'border-indigo-200');
+      inspector.classList.add('bg-amber-50', 'border-amber-300');
+      setTimeout(() => {
+        inspector.classList.remove('bg-amber-50', 'border-amber-300');
+        inspector.classList.add('bg-indigo-50/70', 'border-indigo-200');
+      }, 350);
+    }
+
+    function switchTab(tabId) {
+      const tabs = ['timeline', 'ecosystem', 'events', 'pmi', 'discussion', 'data'];
+      tabs.forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        const btn = document.getElementById('btn-' + t);
+        if (t === tabId) {
+          if (el) el.classList.remove('hidden');
+          if (btn) btn.classList.add('active');
+        } else {
+          if (el) el.classList.add('hidden');
+          if (btn) btn.classList.remove('active');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterTimeline(stage, btnElement) {
+      document.querySelectorAll('.timeline-f-btn').forEach(b => {
+        b.classList.remove('active', 'bg-indigo-600', 'text-white', 'border-indigo-600');
+        b.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+      });
+      if (btnElement) {
+        btnElement.classList.add('active', 'bg-indigo-600', 'text-white', 'border-indigo-600');
+        btnElement.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+      }
+
+      document.querySelectorAll('.timeline-item').forEach(item => {
+        const itemStage = item.getAttribute('data-stage');
+        const isImportant = item.getAttribute('data-important') === 'true';
+        if (stage === 'all') {
+          item.style.display = 'block';
+        } else if (stage === 'important') {
+          item.style.display = isImportant ? 'block' : 'none';
+        } else {
+          item.style.display = (itemStage === stage) ? 'block' : 'none';
+        }
+      });
+    }
+
+    function setRelationMode(mode, btnElement) {
+      document.querySelectorAll('.rel-filter-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-indigo-600', 'text-white', 'border-indigo-600');
+        btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+      });
+      if (btnElement) {
+        btnElement.classList.add('active', 'bg-indigo-600', 'text-white', 'border-indigo-600');
+        btnElement.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+      }
+
+      document.querySelectorAll('.node-card').forEach(card => {
+        const roles = card.getAttribute('data-roles') || '';
+        if (mode === 'all' || roles.includes(mode)) {
+          card.classList.remove('opacity-25', 'grayscale');
+        } else {
+          card.classList.add('opacity-25', 'grayscale');
+        }
+      });
+    }
+
+    function searchEvents() {
+      const query = document.getElementById('event-search').value.toLowerCase();
+      document.querySelectorAll('#event-table-body tr').forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(query) ? '' : 'none';
+      });
+    }
+
+    function filterEventTag(tag, btnElement) {
+      document.querySelectorAll('.ev-tag-btn').forEach(b => {
+        b.classList.remove('active', 'bg-indigo-600', 'text-white', 'border-indigo-600');
+        b.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+      });
+      if (btnElement) {
+        btnElement.classList.add('active', 'bg-indigo-600', 'text-white', 'border-indigo-600');
+        btnElement.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+      }
+
+      document.querySelectorAll('#event-table-body tr').forEach(row => {
+        const rowTag = row.getAttribute('data-tag');
+        row.style.display = (tag === 'all' || rowTag === tag) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
